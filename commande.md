@@ -60,3 +60,6 @@ sbatch run_vllm.slurm
 squeue -u $USER
 cat vllm_4465.err
 cat vllm_4465.out
+
+
+scancel <numero du job>
