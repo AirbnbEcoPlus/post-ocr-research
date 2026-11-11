@@ -1,0 +1,1 @@
+med memory (weights + non-torch), 2.27 GiB for peak activation, and 0.27 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=21760840971` (20.27 GiB) to fit into requested memory, or `--kv-cache-memory=25009864192` (23.29 GiB) to fully utilize gpu memory. Current kv cache memory in use is 20.68 GiB.
