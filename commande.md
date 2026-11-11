@@ -71,7 +71,7 @@ cat vllm_4465.out
 
 
 
-# Sur la vm 192
+# retour sur la vm 192
 
 executer le projet 
 
