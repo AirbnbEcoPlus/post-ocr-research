@@ -62,9 +62,13 @@ apptainer exec --nv --unsquash \
 ```
 
 sbatch run_vllm.slurm
+
 squeue -u $USER
+
 cat vllm_4465.err
+
 cat vllm_4465.out
+
 
 
 # Sur la vm 192
