@@ -1,14 +1,19 @@
-1 git clone le projet
+# git clone le projet
 
 
 # installer python 3.12
 
 
 sudo apt install software-properties-common
+
 sudo add-apt-repository ppa:deadsnakes/ppa
+
 sudo apt update
+
 apt-cache policy python3.12 python3.12-venv python3.12-dev
+
 sudo apt install python3.12 python3.12-venv python3.12-dev
+
 
 
 # installer le venv
@@ -18,7 +23,7 @@ pip install -r requirement.txt
 pip install -r requirement-notebook.txt
 
 
-# Demarrer vllm 
+# Demarrer vllm COMMANDE A FAIRE SUR LA MACHINE MORGOTH
 
 apptainer pull vllm-openai.sif docker://vllm/vllm-openai:latest
 
@@ -62,4 +67,14 @@ cat vllm_4465.err
 cat vllm_4465.out
 
 
+# Sur la vm 192
+
+executer le projet 
+
+
+python -m ocr_repair tune --split train --sample 10 --seed 45 --model Qwen/Qwen3.5:9b --max-tokens 8000 --no-think --method approche-a --no-cache --endpoint http://morgoth.univ-lr.fr/v1
+
+
+
+# Après utilisation
 scancel <numero du job>
