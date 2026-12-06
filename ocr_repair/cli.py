@@ -37,10 +37,16 @@ from .omniroute import (
     DEFAULT_API_KEY,
     DEFAULT_BASE_URL,
     DEFAULT_MAX_TOKENS,
+    DEFAULT_RETRIES,
     OmniRouteClient,
     OmniRouteError,
 )
-from .prompts import DEFAULT_PROMPT_VERSION, prompt_digest
+from .prompts import (
+    DEFAULT_PROMPT_VERSION,
+    covers,
+    prompt_digest,
+    versions,
+)
 from .summary import rebuild_global, result_row, selection_slug, write_rows
 
 
@@ -83,6 +89,57 @@ def _validate_methods(methods: Iterable[str]) -> list[str]:
             f"(attendu: {', '.join(METHODS)})"
         )
     return methods
+
+
+def _prompt_versions(args: argparse.Namespace) -> list[str]:
+    """Versions demandées, validées et dédoublonnées.
+
+    `--prompt-version v1,v2` et `--prompt-versions v1,v2` sont équivalents :
+    on découpe aussi la valeur par défaut, qui est une chaîne simple.
+    """
+    requested = _values(
+        getattr(args, "prompt_versions", None) or [args.prompt_version], []
+    )
+    known = versions()
+    unknown = [version for version in requested if version not in known]
+    if unknown:
+        raise SystemExit(
+            f"version(s) de prompt inconnue(s): {', '.join(unknown)} "
+            f"(attendu: {', '.join(known)})"
+        )
+    return requested
+
+
+def _check_prompt_coverage(
+    methods: Iterable[str], prompt_versions: Iterable[str]
+) -> list[tuple[str, str]]:
+    """Couples (méthode, version) réellement exécutables.
+
+    v4 ne couvre pas l'approche A : le couple est sauté avec un message, sauf
+    si la version a été demandée seule, auquel cas c'est une erreur.
+    """
+    pairs: list[tuple[str, str]] = []
+    method_list = list(methods)
+    version_list = list(prompt_versions)
+    for method in method_list:
+        if method == "baseline":
+            continue
+        for version in version_list:
+            if covers(version, method):
+                pairs.append((method, version))
+            elif method_list == [method] and version_list == [version]:
+                raise SystemExit(
+                    f"{method} n'existe pas en {version} : la version {version} "
+                    "ne couvre que l'approche B"
+                )
+            else:
+                print(
+                    f"{method} ignoré en {version} (version réservée à "
+                    "l'approche B)",
+                    file=sys.stderr,
+                    flush=True,
+                )
+    return pairs
 
 
 def _json_object(value: str) -> dict[str, Any]:
@@ -207,6 +264,38 @@ def _system_id(
     return f"{label}|{generation}" if generation else label
 
 
+def _predict_one(
+    record: dict[str, Any],
+    *,
+    method: str,
+    model: str,
+    client: OmniRouteClient | None,
+    prompt_version: str,
+    system: str,
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Traite un document. Sans état partagé : sûr en concurrence."""
+    text = record["ocr_hypothesis"]["transcription_unit"]
+    if client is not None:
+        client.waits = {}
+    outcome = run_method(
+        method,
+        text,
+        client=client,
+        model=model,
+        prompt_version=prompt_version,
+    )
+    prediction = with_output(record, outcome.text, system)
+    trace = {
+        "document_id": document_id(record),
+        "input": text,
+        "output": outcome.text,
+        **outcome.trace,
+    }
+    if client is not None and client.waits:
+        trace["attentes"] = dict(client.waits)
+    return prediction, trace
+
+
 def _predict_records(
     records: list[dict[str, Any]],
     *,
@@ -214,39 +303,92 @@ def _predict_records(
     model: str,
     client: OmniRouteClient | None,
     prompt_version: str,
+    workers: int = 1,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Prédit tous les documents, dans l'ordre d'entrée.
+
+    Les documents sont indépendants : on peut en traiter plusieurs à la fois.
+    Les étages d'une même méthode restent en série : l'approche B fait
+    `detect` -> `propose` -> `verify` à l'intérieur de `run_method`.
+
+    `workers=1` reproduit exactement l'ancien comportement séquentiel.
+    L'ordre des sorties ne dépend pas de l'ordre de complétion : un document
+    arrivé en retard reprend sa place, sinon le scoring serait faussé.
+    """
     system = _system_id(model, method, prompt_version)
-    predictions: list[dict[str, Any]] = []
-    traces: list[dict[str, Any]] = []
     total = len(records)
+    predictions: list[dict[str, Any] | None] = [None] * total
+    traces: list[dict[str, Any] | None] = [None] * total
 
-    for index, record in enumerate(records, 1):
-        text = record["ocr_hypothesis"]["transcription_unit"]
-        outcome = run_method(
-            method,
-            text,
-            client=client,
+    def handle(index: int, record: dict[str, Any]) -> None:
+        prediction, trace = _predict_one(
+            record,
+            method=method,
             model=model,
+            client=client,
             prompt_version=prompt_version,
+            system=system,
         )
-        predictions.append(with_output(record, outcome.text, system))
-        traces.append(
-            {
-                "document_id": document_id(record),
-                "input": text,
-                "output": outcome.text,
-                **outcome.trace,
-            }
-        )
-        print(f"  [{index}/{total}] {document_id(record)}", flush=True)
+        predictions[index] = prediction
+        traces[index] = trace
+        troncatures = trace.get("troncatures") or {}
+        prefix = f"  [{index + 1}/{total}] {document_id(record)}"
+        if troncatures:
+            details = ", ".join(
+                f"{stage}={count}" for stage, count in troncatures.items()
+            )
+            print(
+                f"{prefix} — ⚠ réponse incomplète ({details})",
+                flush=True,
+            )
+        else:
+            print(prefix, flush=True)
 
-    return predictions, traces
+    if workers <= 1 or total <= 1:
+        for index, record in enumerate(records):
+            handle(index, record)
+    else:
+        from concurrent.futures import ThreadPoolExecutor, as_completed
+
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            futures = {
+                pool.submit(handle, index, record): index
+                for index, record in enumerate(records)
+            }
+            try:
+                for future in as_completed(futures):
+                    future.result()
+            except BaseException:
+                pool.shutdown(wait=False, cancel_futures=True)
+                raise
+
+    return (
+        [item for item in predictions if item is not None],
+        [item for item in traces if item is not None],
+    )
 
 
 def _write_summary(
     directory: Path, rows: list[dict[str, Any]]
 ) -> None:
     write_rows(directory, rows)
+
+
+def _troncatures_totales(traces: list[dict[str, Any]]) -> dict[str, int]:
+    """Somme des objets perdus/coupés sur un run, par étage."""
+    totals: dict[str, int] = {}
+    for trace in traces:
+        for stage, count in (trace.get("troncatures") or {}).items():
+            totals[stage] = totals.get(stage, 0) + int(count)
+    return totals
+
+
+def _documents_coupes(traces: list[dict[str, Any]]) -> list[str]:
+    return [
+        str(trace.get("document_id"))
+        for trace in traces
+        if trace.get("troncatures")
+    ]
 
 
 def cmd_tune(args: argparse.Namespace) -> None:
@@ -260,9 +402,10 @@ def cmd_tune(args: argparse.Namespace) -> None:
     reference_path, reference, selection = _load_reference(args)
     models = _values(args.model, ["ministral-3:3b"])
     methods = _validate_methods(_values(args.method, list(METHODS)))
+    prompt_versions = _prompt_versions(args)
+    pairs = _check_prompt_coverage(methods, prompt_versions)
     client = _client(args)
-    digest = prompt_digest(args.prompt_version)
-    suffix = f"__{digest}"
+    digests = {version: prompt_digest(version) for version in prompt_versions}
     sel_slug = selection_slug(selection)
     gen_slug = _generation_slug(args)
     generation = _generation_config(args)
@@ -286,6 +429,7 @@ def cmd_tune(args: argparse.Namespace) -> None:
         model="baseline",
         client=None,
         prompt_version=args.prompt_version,
+        workers=args.workers,
     )
     baseline_result = score(reference, predictions)
     baseline_run_name = f"baseline__{sel_slug}"
@@ -305,7 +449,10 @@ def cmd_tune(args: argparse.Namespace) -> None:
         "method": "baseline",
         "system": "baseline-ocr",
         "prompt_version": args.prompt_version,
-        "prompt_digest": digest,
+        "prompt_digest": digests.get(
+            args.prompt_version, prompt_digest(args.prompt_version)
+        ),
+        "prompts": ",".join(prompt_versions),
         "reference": str(reference_path),
         "selection": selection,
         "generation": {"key": "baseline"},
@@ -319,13 +466,11 @@ def cmd_tune(args: argparse.Namespace) -> None:
         flush=True,
     )
 
-    for method in methods:
-        if method == "baseline":
-            continue
+    for method, prompt_version in pairs:
+        digest = digests[prompt_version]
+        suffix = f"__{digest}"
         for model in models:
-            label = _system_id(
-                model, method, args.prompt_version, gen_slug
-            )
+            label = _system_id(model, method, prompt_version, gen_slug)
             run_name = (
                 f"{slugify_model(model)}__{method}{suffix}__{sel_slug}"
                 f"{run_suffix}"
@@ -337,7 +482,8 @@ def cmd_tune(args: argparse.Namespace) -> None:
                     method=method,
                     model=model,
                     client=client,
-                    prompt_version=args.prompt_version,
+                    prompt_version=prompt_version,
+                    workers=args.workers,
                 )
                 result = score(reference, predictions)
             except (OmniRouteError, ValueError) as error:
@@ -353,8 +499,9 @@ def cmd_tune(args: argparse.Namespace) -> None:
                     "model": model,
                     "method": method,
                     "system": label,
-                    "prompt_version": args.prompt_version,
+                    "prompt_version": prompt_version,
                     "prompt_digest": digest,
+                    "prompts": ",".join(prompt_versions),
                     "reference": str(reference_path),
                     "selection": selection,
                     "generation": generation,
@@ -371,6 +518,17 @@ def cmd_tune(args: argparse.Namespace) -> None:
                 predictions_dir / run_name / "predictions.jsonl", predictions
             )
             save_json(predictions_dir / run_name / "traces.json", traces)
+            troncatures = _troncatures_totales(traces)
+            documents_coupes = _documents_coupes(traces)
+            if troncatures:
+                print(
+                    f"ATTENTION {label} : réponses incomplètes sur "
+                    f"{len(documents_coupes)} document(s) ({troncatures}). "
+                    "Le score porte sur des réponses partielles : vérifie si la "
+                    "cause est une coupure ou un objet JSON invalide.",
+                    file=sys.stderr,
+                    flush=True,
+                )
             payload = {
                 "status": "réglage",
                 "created_at": _timestamp(),
@@ -382,8 +540,11 @@ def cmd_tune(args: argparse.Namespace) -> None:
                 "model": model,
                 "method": method,
                 "system": label,
-                "prompt_version": args.prompt_version,
+                "prompt_version": prompt_version,
                 "prompt_digest": digest,
+                "prompts": ",".join(prompt_versions),
+                "troncatures": troncatures,
+                "documents_coupes": documents_coupes,
                 "reference": str(reference_path),
                 "selection": selection,
                 "generation": generation,
@@ -445,55 +606,96 @@ def cmd_predict(args: argparse.Namespace) -> None:
     tag = args.tag or f"{args.split}-{args.language}-{time.strftime('%Y%m%d-%H%M%S')}"
     run_dir = args.output_dir / tag
     client = _client(args)
-    digest = prompt_digest(args.prompt_version)
+    # `predict` accepte plusieurs versions, comme `tune` : `--prompt-version
+    # v1,v2` et `--prompt-versions v1,v2` sont équivalents. Chaque couple
+    # (méthode, version) produit son propre fichier, donc son propre système.
+    prompt_versions = _prompt_versions(args)
+    covered = _check_prompt_coverage(methods, prompt_versions)
+    versions_by_method: dict[str, list[str]] = {}
+    for method, version in covered:
+        versions_by_method.setdefault(method, []).append(version)
+    for method in methods:
+        # La baseline ne dépend pas du prompt : une seule exécution suffit.
+        if method == "baseline":
+            versions_by_method[method] = [prompt_versions[0]]
+    systems = sum(
+        len(versions_by_method.get(method, []))
+        * (1 if method == "baseline" else len(models))
+        for method in methods
+    )
+    if not systems:
+        raise SystemExit(
+            "aucune méthode exécutable pour predict avec "
+            f"{', '.join(prompt_versions)}"
+        )
+    if args.split == "masked-test" and systems != 1:
+        raise SystemExit(
+            "masked-test : une soumission = un modèle et un couple "
+            "(méthode, version) ; utilise un --tag différent par run"
+        )
+    if args.split == "test" and args.final and systems > 1:
+        print(
+            f"ATTENTION : predict --final produit {systems} systèmes sur test. "
+            "Les scorer tous revient à choisir sur test : garde un seul couple "
+            "(méthode, version) pour le résultat final, et traite les autres "
+            "comme un diagnostic.",
+            file=sys.stderr,
+            flush=True,
+        )
+    digests = {version: prompt_digest(version) for version in prompt_versions}
     gen_slug = _generation_slug(args)
     generation = _generation_config(args)
     outputs: list[dict[str, Any]] = []
 
     for method in methods:
         run_models = ["baseline"] if method == "baseline" else models
-        for model in run_models:
-            label = _system_id(
-                model, method, args.prompt_version, gen_slug
-            )
-            print(f"\n{label}", flush=True)
-            predictions, traces = _predict_records(
-                reference,
-                method=method,
-                model=model,
-                client=client if method != "baseline" else None,
-                prompt_version=args.prompt_version,
-            )
-
-            if args.split == "masked-test":
-                filename = submission_name(reference_path, args.team, args.run)
-            else:
-                suffix = f"__{gen_slug}" if gen_slug else ""
-                filename = (
-                    f"{reference_path.stem}__{slugify_model(model)}__"
-                    f"{method}{suffix}.jsonl"
+        for prompt_version in versions_by_method.get(method, []):
+            for model in run_models:
+                label = _system_id(
+                    model, method, prompt_version, gen_slug
+                )
+                print(f"\n{label}", flush=True)
+                predictions, traces = _predict_records(
+                    reference,
+                    method=method,
+                    model=model,
+                    client=client if method != "baseline" else None,
+                    prompt_version=prompt_version,
+                    workers=args.workers,
                 )
 
-            prediction_path = run_dir / "predictions" / filename
-            save_jsonl(prediction_path, predictions)
+                if args.split == "masked-test":
+                    filename = submission_name(reference_path, args.team, args.run)
+                else:
+                    suffix = f"__{gen_slug}" if gen_slug else ""
+                    tagged = "" if method == "baseline" else f"__{prompt_version}"
+                    filename = (
+                        f"{reference_path.stem}__{slugify_model(model)}__"
+                        f"{method}{tagged}{suffix}.jsonl"
+                    )
 
-            trace_path = None
-            if args.traces:
-                trace_path = run_dir / "traces" / f"{Path(filename).stem}.json"
-                save_json(trace_path, traces)
+                prediction_path = run_dir / "predictions" / filename
+                save_jsonl(prediction_path, predictions)
 
-            outputs.append(
-                {
-                    "model": model,
-                    "method": method,
-                    "system": label,
-                    "generation": generation,
-                    "predictions": str(prediction_path),
-                    "predictions_sha256": sha256_file(prediction_path),
-                    "traces": str(trace_path) if trace_path else None,
-                    "documents": len(predictions),
-                }
-            )
+                trace_path = None
+                if args.traces:
+                    trace_path = run_dir / "traces" / f"{Path(filename).stem}.json"
+                    save_json(trace_path, traces)
+
+                outputs.append(
+                    {
+                        "model": model,
+                        "method": method,
+                        "system": label,
+                        "prompt_version": prompt_version,
+                        "prompt_digest": digests[prompt_version],
+                        "generation": generation,
+                        "predictions": str(prediction_path),
+                        "predictions_sha256": sha256_file(prediction_path),
+                        "traces": str(trace_path) if trace_path else None,
+                        "documents": len(predictions),
+                    }
+                )
 
     manifest = {
         "status": "final" if args.final else "réglage",
@@ -506,8 +708,14 @@ def cmd_predict(args: argparse.Namespace) -> None:
         "reference": str(reference_path),
         "selection": selection,
         "reference_sha256": sha256_file(reference_path),
-        "prompt_version": args.prompt_version,
-        "prompt_digest": digest,
+        "prompt_versions": prompt_versions,
+        "prompt_digests": digests,
+        "prompt_version": (
+            prompt_versions[0] if len(prompt_versions) == 1 else None
+        ),
+        "prompt_digest": (
+            digests[prompt_versions[0]] if len(prompt_versions) == 1 else None
+        ),
         "generation": generation,
         "endpoint": client.base_url,
         "models": models,
@@ -638,7 +846,7 @@ def cmd_score(args: argparse.Namespace) -> None:
 
 
 def cmd_plot(args: argparse.Namespace) -> None:
-    """Génère un PNG : dernier run ou comparaison globale."""
+    """Génère un PNG : dernier run, comparaison globale ou approches."""
     try:
         import matplotlib
 
@@ -648,6 +856,10 @@ def cmd_plot(args: argparse.Namespace) -> None:
         raise SystemExit(
             "matplotlib absent : installe-le avec `pip install matplotlib`"
         ) from error
+
+    if args.scope == "approaches":
+        _cmd_plot_approaches(args)
+        return
 
     output = args.output or (
         args.results_dir.parent / "plots" / f"{args.scope}.png"
@@ -660,6 +872,25 @@ def cmd_plot(args: argparse.Namespace) -> None:
     except ValueError as error:
         raise SystemExit(str(error)) from error
     print(f"Graphique : {output}")
+
+
+def _cmd_plot_approaches(args: argparse.Namespace) -> None:
+    from .approach_plots import format_index, plot_approaches
+
+    versions = _values(args.prompt_versions, ["v1", "v2", "v3", "v4"])
+    try:
+        index = plot_approaches(
+            args.results_dir,
+            model=args.model,
+            selection=args.selection,
+            runs_dir=args.runs_dir,
+            output_dir=args.output,
+            versions=tuple(versions),
+        )
+    except ValueError as error:
+        raise SystemExit(str(error)) from error
+    print(format_index(index))
+    print(f"\nIndex : {args.output or PROJECT_ROOT / 'results' / 'plots' / 'approaches'}")
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -708,12 +939,26 @@ def build_parser() -> argparse.ArgumentParser:
             help=f"méthode(s) parmi {', '.join(METHODS)}, répétable",
         )
         sub.add_argument("--prompt-version", default=DEFAULT_PROMPT_VERSION)
+        sub.add_argument(
+            "--prompt-versions",
+            action="append",
+            metavar="V1,V2",
+            help="versions à comparer (répétable ou séparé par des virgules), "
+            f"ex. v1,v2,v3,v4 ; défaut : {DEFAULT_PROMPT_VERSION}",
+        )
 
     def add_endpoint_args(sub: argparse.ArgumentParser) -> None:
         sub.add_argument("--endpoint", default=None)
         sub.add_argument("--api-key", default=None)
         sub.add_argument("--timeout", type=int, default=300)
-        sub.add_argument("--retries", type=int, default=3)
+        sub.add_argument("--retries", type=int, default=DEFAULT_RETRIES)
+        sub.add_argument(
+            "--workers",
+            type=int,
+            default=4,
+            help="documents traités en parallèle (1 = séquentiel, défaut 4). "
+            "Monter 3-4 pour un modèle OpenRouter : au-delà, risque de 429.",
+        )
         sub.add_argument("--cache-dir", type=Path, default=None)
         sub.add_argument("--no-cache", action="store_true")
         sub.add_argument(
@@ -803,17 +1048,39 @@ def build_parser() -> argparse.ArgumentParser:
     score_cmd.set_defaults(func=cmd_score)
 
     plot_cmd = subparsers.add_parser(
-        "plot", help="générer un graphe du dernier run ou global"
+        "plot", help="générer un graphe du dernier run, global, ou par approche"
     )
     plot_cmd.add_argument(
-        "--scope", choices=["latest", "global"], default="latest"
+        "--scope", choices=["latest", "global", "approaches"], default="latest"
     )
     plot_cmd.add_argument(
         "--results-dir",
         type=Path,
         default=PROJECT_ROOT / "results" / "tuning",
     )
+    plot_cmd.add_argument(
+        "--runs-dir",
+        type=Path,
+        default=PROJECT_ROOT / "runs" / "tuning",
+        help="racine des traces (scope approaches)",
+    )
     plot_cmd.add_argument("--output", type=Path, default=None)
+    plot_cmd.add_argument(
+        "--model",
+        default="openrouter/qwen/qwen3.5-9b",
+        help="modèle comparé pour --scope approaches",
+    )
+    plot_cmd.add_argument(
+        "--selection",
+        default=None,
+        help="sélection (ex. sample10-seed45) ; défaut : la plus récente",
+    )
+    plot_cmd.add_argument(
+        "--prompt-versions",
+        action="append",
+        metavar="V1,V2",
+        help="versions attendues pour la couverture (défaut : v1,v2,v3,v4)",
+    )
     plot_cmd.set_defaults(func=cmd_plot)
 
     return parser

@@ -17,6 +17,10 @@ from .io import PROJECT_ROOT
 DEFAULT_BASE_URL = "https://router.endide.com/v1"
 DEFAULT_MAX_TOKENS = 4096
 RETRY_STATUS = {408, 429, 500, 502, 503, 504}
+# Un `model_cooldown` OpenRouter a été observé à 44 s (docs/modeles.md) : un
+# plafond à 30 s ne pouvait pas l'absorber.
+RETRY_MAX_SLEEP = 60
+DEFAULT_RETRIES = 3
 DEFAULT_API_KEY = "sk-8d3191f514550309-e9b0f2-d3b9491b"
 
 
@@ -99,13 +103,89 @@ def _find_json_value(text: str) -> Any:
     raise OmniRouteError(f"aucun JSON exploitable dans la réponse : {text[:400]!r}")
 
 
+def _next_object_start(body: str, start: int) -> int | None:
+    """Prochain `{` qui commence vraisemblablement un objet de la liste.
+
+    Après un objet invalide, on veut repartir au suivant sans se laisser piéger
+    par un `{` présent dans une valeur texte (un `reason` avec des guillemets
+    cassés, par exemple). Deux indices : le `{` suit une virgule, un crochet ou
+    le début, et il est immédiatement suivi d'une clé JSON, donc d'un `"`.
+    """
+    index = start
+    length = len(body)
+    while index < length:
+        if body[index] == "{":
+            previous = index - 1
+            while previous >= 0 and body[previous] in " \t\r\n":
+                previous -= 1
+            follows_separator = previous < 0 or body[previous] in ",[]}"
+            after = index + 1
+            while after < length and body[after] in " \t\r\n":
+                after += 1
+            if follows_separator and after < length and body[after] == '"':
+                return index
+        index += 1
+    return None
+
+
+def salvage_json_list(text: str) -> tuple[list[Any], int]:
+    """Récupère les objets complets d'un tableau JSON invalide.
+
+    Renvoie `(objets, nb_objets_perdus)`. Deux cas produisent un objet perdu :
+    - la réponse est coupée et le dernier objet est incomplet ;
+    - un objet est syntaxiquement invalide (guillemets non échappés, virgule en
+      trop, accolade mal placée).
+
+    Dans les deux cas on repart sur l'objet suivant au lieu de tout jeter : une
+    seule valeur cassée ne doit pas emporter les suivantes. Les objets acceptés
+    sont toujours décodés par `raw_decode`, donc entiers.
+    """
+    cleaned = clean_response(text)
+    start = cleaned.find("[")
+    if start < 0:
+        return [], 0
+    body = cleaned[start + 1 :]
+    decoder = json.JSONDecoder()
+    items: list[Any] = []
+    index = 0
+    length = len(body)
+    dropped = 0
+    while index < length:
+        while index < length and body[index] in " \t\r\n,":
+            index += 1
+        if index >= length or body[index] == "]":
+            break
+        try:
+            value, end = decoder.raw_decode(body, index)
+        except json.JSONDecodeError:
+            dropped += 1
+            # On repart après l'objet cassé, pas après `error.pos` : pour une
+            # virgule parasite, l'erreur peut tomber dans l'objet *suivant*,
+            # et on sauterait alors son `{`.
+            resume = _next_object_start(body, index + 1)
+            if resume is None:
+                break
+            index = resume
+            continue
+        items.append(value)
+        index = end
+    # Une reprise après un objet cassé peut tomber sur un fragment de chaîne
+    # (`"correction"`, une valeur orpheline). Dès qu'il y a au moins un objet,
+    # on ne garde que les objets : les tableaux de chaînes restent intacts,
+    # mais les débris d'un objet mal formé ne deviennent pas des candidats.
+    if any(isinstance(item, dict) for item in items):
+        items = [item for item in items if isinstance(item, dict)]
+    return items, dropped
+
+
 def parse_json_list(text: str, keys: tuple[str, ...] = ()) -> list[Any]:
     """Parse une réponse qui doit être un tableau JSON.
 
     Accepte aussi un objet englobant (`{"candidats": [...]}`) ou un objet
-    unique de type candidat. En revanche, un tableau tronqué est une erreur :
-    on ne doit jamais récupérer un objet interne et le faire passer pour la
-    liste complète.
+    unique de type candidat. Un tableau tronqué est une erreur : on ne doit
+    jamais récupérer un objet interne et le faire passer pour la liste
+    complète. `parse_json_list_lossy` garde, lui, les objets intacts d'un
+    tableau coupé, en signalant combien d'objets ont été perdus.
     """
     cleaned = clean_response(text)
     try:
@@ -134,6 +214,34 @@ def parse_json_list(text: str, keys: tuple[str, ...] = ()) -> list[Any]:
     )
 
 
+def parse_json_list_lossy(
+    text: str, keys: tuple[str, ...] = ()
+) -> tuple[list[Any], int]:
+    """Comme `parse_json_list`, mais ne lève jamais sur une réponse illisible.
+
+    Trois cas ne sont pas fatals : une réponse coupée par `max_tokens`, un
+    objet syntaxiquement invalide (guillemets non échappés, virgule en trop), et
+    une réponse sans aucun objet exploitable. Les objets entiers restent
+    exploitables, et le garde-fou d'application (`apply_verified`) ne se fie
+    qu'à des objets entiers. Le nombre d'objets perdus est renvoyé pour que la
+    trace le dise.
+
+    Une réponse entièrement illisible renvoie `([], 1)` : l'étape est traitée
+    comme « rien trouvé », le texte reste intact, et la trace signale la perte.
+    Une coupure entre deux objets (dernière virgule, sans objet entamé) renvoie
+    aussi `1` : la réponse est incomplète même si aucun objet n'est perdu.
+    """
+    try:
+        return parse_json_list(text, keys), 0
+    except (OmniRouteError, json.JSONDecodeError):
+        items, dropped = salvage_json_list(text)
+        if not items:
+            # Aucun objet exploitable : ne rien fabriquer. Pour l'approche B,
+            # cela équivaut à « aucun candidat », donc aucun texte abîmé.
+            return [], 1
+        return items, max(dropped, 1)
+
+
 @dataclass
 class OmniRouteClient:
     """Appels `/chat/completions` avec retries et cache disque.
@@ -150,12 +258,20 @@ class OmniRouteClient:
         default_factory=lambda: os.getenv("OMNIROUTE_API_KEY") or DEFAULT_API_KEY
     )
     timeout: int = 300
-    retries: int = 3
+    retries: int = DEFAULT_RETRIES
     cache_dir: Path | None = PROJECT_ROOT / "cache" / "omniroute"
     temperature: float = 0.0
     max_tokens: int | None = DEFAULT_MAX_TOKENS
     no_think: bool = False
     extra_body: dict[str, Any] = field(default_factory=dict)
+    # Compteurs d'attente, remis à zéro par le CLI avant chaque document.
+    waits: dict[str, int] = field(default_factory=dict)
+
+    def _rester(self, code: int, attempt: int) -> None:
+        """Attente exponentielle avant un nouvel essai, plafonnée à 60 s."""
+        if code == 429:
+            self.waits["429"] = self.waits.get("429", 0) + 1
+        time.sleep(min(2**attempt, RETRY_MAX_SLEEP))
 
     def chat(
         self,
@@ -165,7 +281,19 @@ class OmniRouteClient:
         user: str,
         json_mode: bool = False,
         max_tokens: int | None = None,
+        allow_truncated: bool = False,
+        meta: dict[str, Any] | None = None,
     ) -> str:
+        """Un appel, et le contenu tel que le modèle l'a rendu.
+
+        Une réponse coupée par `max_tokens` ou vide n'est plus une erreur : elle
+        est renvoyée telle quelle, et `meta` (si fourni) reçoit `finish_reason`,
+        `truncated`, `empty` et `cached`. Le score décide ensuite, pas le
+        client.
+
+        `allow_truncated` est conservé pour les appelants existants : il ne
+        change plus rien, puisque rien n'est levé.
+        """
         effective_max_tokens = (
             max_tokens if max_tokens is not None else self.max_tokens
         )
@@ -175,17 +303,90 @@ class OmniRouteClient:
         if self.cache_dir is not None:
             cached = self._read_cache(key)
             if cached is not None:
-                return cached
+                content, finish_reason = cached
+                self._fill_meta(meta, content, finish_reason, cached=True)
+                return content
 
-        content = self._request(
+        content, finish_reason = self._request(
             model=model,
-            system=system,
-            user=user,
+            messages=[
+                {"role": "system", "content": system},
+                {"role": "user", "content": user},
+            ],
             json_mode=json_mode,
             max_tokens=effective_max_tokens,
+            allow_truncated=allow_truncated,
+        )
+        # Une réponse vide est probablement un incident de provider : on ne la
+        # met pas en cache, pour qu'un nouvel essai puisse la remplacer.
+        if self.cache_dir is not None and content.strip():
+            self._write_cache(key, model, content, finish_reason)
+        self._fill_meta(meta, content, finish_reason, cached=False)
+        return content
+
+    @staticmethod
+    def _fill_meta(
+        meta: dict[str, Any] | None,
+        content: str,
+        finish_reason: str | None,
+        *,
+        cached: bool,
+    ) -> None:
+        if meta is None:
+            return
+        meta.update(
+            {
+                "finish_reason": finish_reason,
+                "truncated": finish_reason == "length",
+                "empty": not content.strip(),
+                "cached": cached,
+            }
+        )
+
+    def chat_messages(
+        self,
+        *,
+        model: str,
+        messages: list[dict[str, str]],
+        json_mode: bool = False,
+        max_tokens: int | None = None,
+        allow_truncated: bool = False,
+        meta: dict[str, Any] | None = None,
+    ) -> str:
+        """Appel avec un historique complet de messages.
+
+        Utilisé par la stratégie `conversation` (v4) : le modèle voit ses
+        réponses précédentes. La clé de cache porte sur la liste complète,
+        donc un historique différent est un appel différent.
+        `chat()` garde son ancien format de clé : le cache existant reste
+        valide.
+
+        Comme `chat`, une réponse vide ou coupée est renvoyée telle quelle et
+        décrite dans `meta`.
+        """
+        effective_max_tokens = (
+            max_tokens if max_tokens is not None else self.max_tokens
+        )
+        key = self._cache_key_messages(
+            model, messages, json_mode, effective_max_tokens
         )
         if self.cache_dir is not None:
-            self._write_cache(key, model, content)
+            cached = self._read_cache(key)
+            if cached is not None:
+                content, finish_reason = cached
+                self._fill_meta(meta, content, finish_reason, cached=True)
+                return content
+
+        content, finish_reason = self._request(
+            model=model,
+            messages=messages,
+            json_mode=json_mode,
+            max_tokens=effective_max_tokens,
+            allow_truncated=allow_truncated,
+        )
+        if self.cache_dir is not None and content.strip():
+            self._write_cache(key, model, content, finish_reason)
+        self._fill_meta(meta, content, finish_reason, cached=False)
         return content
 
     # ------------------------------------------------------------------
@@ -217,26 +418,57 @@ class OmniRouteClient:
         )
         return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
+    def _cache_key_messages(
+        self,
+        model: str,
+        messages: list[dict[str, str]],
+        json_mode: bool,
+        max_tokens: int | None,
+    ) -> str:
+        payload = json.dumps(
+            [
+                self.base_url,
+                model,
+                messages,
+                json_mode,
+                self.temperature,
+                max_tokens,
+                self.no_think,
+                self.extra_body,
+            ],
+            ensure_ascii=False,
+            sort_keys=True,
+        )
+        return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
     def _cache_path(self, key: str) -> Path:
         assert self.cache_dir is not None
         return self.cache_dir / f"{key}.json"
 
-    def _read_cache(self, key: str) -> str | None:
+    def _read_cache(self, key: str) -> tuple[str, str | None] | None:
         path = self._cache_path(key)
         if not path.exists():
             return None
         try:
-            return json.loads(path.read_text(encoding="utf-8"))["response"]
+            payload = json.loads(path.read_text(encoding="utf-8"))
+            return str(payload["response"]), payload.get("finish_reason")
         except (KeyError, json.JSONDecodeError, TypeError, OSError):
             return None
 
-    def _write_cache(self, key: str, model: str, response: str) -> None:
+    def _write_cache(
+        self,
+        key: str,
+        model: str,
+        response: str,
+        finish_reason: str | None = None,
+    ) -> None:
         assert self.cache_dir is not None
         self.cache_dir.mkdir(parents=True, exist_ok=True)
         path = self._cache_path(key)
         payload = {
             "model": model,
             "response": response,
+            "finish_reason": finish_reason,
             "created_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         }
         tmp = path.with_suffix(".tmp")
@@ -247,20 +479,23 @@ class OmniRouteClient:
         self,
         *,
         model: str,
-        system: str,
-        user: str,
+        messages: list[dict[str, str]],
         json_mode: bool,
         max_tokens: int | None,
-    ) -> str:
+        allow_truncated: bool = False,
+    ) -> tuple[str, str | None]:
+        """Requête HTTP, et couple `(contenu, finish_reason)`.
+
+        Le contenu est renvoyé tel quel : une réponse coupée ou vide n'est pas
+        une erreur ici. Seuls les échecs de transport et les réponses d'enveloppe
+        invalides lèvent.
+        """
         payload: dict[str, Any] = dict(self.extra_body)
         payload.update(
             {
                 "model": model,
                 "temperature": self.temperature,
-                "messages": [
-                    {"role": "system", "content": system},
-                    {"role": "user", "content": user},
-                ],
+                "messages": messages,
             }
         )
         if self.no_think and "reasoning_effort" not in payload:
@@ -284,20 +519,19 @@ class OmniRouteClient:
                 with urlopen(request, timeout=self.timeout) as response:
                     result = json.load(response)
                 choices = result.get("choices") if isinstance(result, dict) else None
-                if (
-                    isinstance(choices, list)
+                finish_reason = (
+                    choices[0].get("finish_reason")
+                    if isinstance(choices, list)
                     and choices
                     and isinstance(choices[0], dict)
-                    and choices[0].get("finish_reason") == "length"
-                ):
-                    raise OmniRouteError(
-                        "réponse tronquée : max_tokens atteint avant la fin "
-                        "de la correction"
-                    )
+                    else None
+                )
+                # Une réponse coupée n'est plus une erreur : le contenu
+                # partiel est renvoyé, et le scorer le jugera.
                 break
             except HTTPError as error:
                 if error.code in RETRY_STATUS and attempt < attempts:
-                    time.sleep(min(2**attempt, 30))
+                    self._rester(error.code, attempt)
                     continue
                 detail = ""
                 try:
@@ -311,16 +545,13 @@ class OmniRouteClient:
                 ) from error
             except (URLError, TimeoutError, OSError) as error:
                 if attempt < attempts:
-                    time.sleep(min(2**attempt, 30))
+                    self._rester(0, attempt)
                     continue
                 raise OmniRouteError(f"appel impossible vers {url}: {error}") from error
         else:  # pragma: no cover - la boucle lève toujours avant
             raise OmniRouteError(f"appel impossible vers {url}")
 
-        content = self._extract_content(result)
-        if not content.strip():
-            raise OmniRouteError("le modèle a renvoyé une réponse vide")
-        return content
+        return self._extract_content(result), finish_reason
 
     @staticmethod
     def _extract_content(result: Any) -> str:
@@ -344,11 +575,7 @@ class OmniRouteClient:
             if text.strip():
                 return text
 
-        reasoning = message.get("reasoning_content") or message.get("reasoning")
-        if reasoning:
-            excerpt = str(reasoning)[:200].replace("\n", " ")
-            raise OmniRouteError(
-                "le modèle a renvoyé uniquement du reasoning, avec un contenu "
-                f"final vide : {excerpt!r}"
-            )
-        raise OmniRouteError(f"contenu de réponse inattendu: {content!r}")
+        # Contenu absent, uniquement du reasoning, ou type inattendu : on
+        # renvoie une chaîne vide. Le modèle n'a rien rendu d'exploitable, et
+        # c'est au scorer de le dire, pas au client de l'inventer.
+        return ""

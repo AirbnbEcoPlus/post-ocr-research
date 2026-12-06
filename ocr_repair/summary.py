@@ -76,6 +76,7 @@ def result_row(payload: dict[str, Any]) -> dict[str, Any]:
         "system": payload.get("system", ""),
         "prompt_version": payload.get("prompt_version", ""),
         "prompt_digest": payload.get("prompt_digest", ""),
+        "documents_coupes": len(payload.get("documents_coupes") or []),
         "documents": documents,
         "missing_documents": missing,
         "error": payload.get("error", ""),
