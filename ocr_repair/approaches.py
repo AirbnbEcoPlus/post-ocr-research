@@ -273,7 +273,11 @@ def load_final_runs(
             generation = parts[3] if len(parts) > 3 else ""
             if model and not _same_model(system_model, model):
                 continue
-            block = _metric_block_per_system(scores, system, table)
+            # Le rapport de `score` range les métriques sous la clé `system`,
+            # pas sous le libellé longue forme `modele|methode|version`.
+            block = _metric_block(detail)
+            if not block:
+                block = _metric_block_per_system(scores, system, table)
             digest = str((manifest or {}).get("digest") or "")
             trace_path = output.get("traces")
             rows.append(
@@ -316,6 +320,13 @@ def _final_manifest(
     if not hypothesis:
         return None
     runs_dir = Path(final_dir).parent.parent / "runs"
+    # Le score enregistre l'hypothèse telle qu'elle a été passée au CLI, donc
+    # souvent en relatif ; le manifeste écrit un chemin absolu. On compare les
+    # deux après résolution, sinon aucun manifeste n'est retrouvé.
+    wanted = Path(hypothesis)
+    if not wanted.is_absolute():
+        wanted = Path(final_dir).parent.parent / wanted
+    wanted = wanted.resolve()
     for path in sorted(runs_dir.glob("*/manifest.json")):
         try:
             manifest = json.loads(path.read_text(encoding="utf-8"))
@@ -326,7 +337,7 @@ def _final_manifest(
         for output in manifest.get("outputs") or []:
             if not isinstance(output, dict):
                 continue
-            if str(output.get("predictions") or "") != hypothesis:
+            if Path(str(output.get("predictions") or "")).resolve() != wanted:
                 continue
             return {
                 "path": str(path),

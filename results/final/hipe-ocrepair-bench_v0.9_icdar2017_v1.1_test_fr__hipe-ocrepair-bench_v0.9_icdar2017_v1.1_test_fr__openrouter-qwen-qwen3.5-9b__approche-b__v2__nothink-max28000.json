@@ -1,0 +1,1240 @@
+{
+  "status": "final",
+  "created_at": "2026-12-06T23:10:53Z",
+  "command": "/home/coder/workspaces/ocr-project/ocr_repair/__main__.py score --reference HIPE-OCRepair-2026-data/data/v0.9/icdar2017/fr/hipe-ocrepair-bench_v0.9_icdar2017_v1.1_test_fr.jsonl --hypothesis runs/final/predictions/hipe-ocrepair-bench_v0.9_icdar2017_v1.1_test_fr__openrouter-qwen-qwen3.5-9b__approche-b__v2__nothink-max28000.jsonl --final",
+  "reference": "HIPE-OCRepair-2026-data/data/v0.9/icdar2017/fr/hipe-ocrepair-bench_v0.9_icdar2017_v1.1_test_fr.jsonl",
+  "reference_sha256": "866df25f5db5954f4e4c7e772cf39f3e77168217b8182659a9ced9d767b36331",
+  "hypothesis": "runs/final/predictions/hipe-ocrepair-bench_v0.9_icdar2017_v1.1_test_fr__openrouter-qwen-qwen3.5-9b__approche-b__v2__nothink-max28000.jsonl",
+  "hypothesis_sha256": "4544b24623c291d1abaaef3eecad750735e7b4dd0e63222cb22072bfebfac425",
+  "systems": [
+    "openrouter/qwen/qwen3.5-9b|approche-b|v2"
+  ],
+  "partial": false,
+  "evaluated_documents": 100,
+  "table": [
+    {
+      "system": "baseline-ocr",
+      "documents": 100,
+      "missing_documents": 0,
+      "cmer_micro": 0.018379424572896118,
+      "cmer_micro_lo": 0.015209016501290893,
+      "cmer_micro_hi": 0.02204477848868467,
+      "cmer_macro": 0.01858752555916866,
+      "cmer_macro_lo": 0.015415445001931809,
+      "cmer_macro_hi": 0.02228158929728036,
+      "wmer_micro": 0.1051490514905149,
+      "wmer_micro_lo": 0.09506219636733199,
+      "wmer_micro_hi": 0.11656899643345656,
+      "wmer_macro": 0.10607377963519138,
+      "wmer_macro_lo": 0.09622880811162351,
+      "wmer_macro_hi": 0.11728205138408097,
+      "pref_score_cmer_macro": 0.0,
+      "pref_score_cmer_macro_lo": 0.0,
+      "pref_score_cmer_macro_hi": 0.0
+    },
+    {
+      "system": "system",
+      "documents": 100,
+      "missing_documents": 0,
+      "cmer_micro": 0.012874718937452845,
+      "cmer_micro_lo": 0.010300214202275863,
+      "cmer_micro_hi": 0.015792828354789415,
+      "cmer_macro": 0.012976475892567873,
+      "cmer_macro_lo": 0.010383439277237084,
+      "cmer_macro_hi": 0.01589354920161572,
+      "wmer_micro": 0.05809069114603611,
+      "wmer_micro_lo": 0.04997124652510321,
+      "wmer_micro_hi": 0.06694804788105348,
+      "wmer_macro": 0.058116999963040615,
+      "wmer_macro_lo": 0.04998100325883842,
+      "wmer_macro_hi": 0.0669318380204196,
+      "pref_score_cmer_macro": 0.97,
+      "pref_score_cmer_macro_lo": 0.92,
+      "pref_score_cmer_macro_hi": 1.0
+    }
+  ],
+  "scores": {
+    "baseline-ocr": {
+      "averaged_scores": {
+        "cmer_micro": [
+          0.018379424572896118,
+          0.015209016501290893,
+          0.02204477848868467
+        ],
+        "wmer_micro": [
+          0.1051490514905149,
+          0.09506219636733199,
+          0.11656899643345656
+        ],
+        "cmer_macro": [
+          0.01858752555916866,
+          0.015415445001931809,
+          0.02228158929728036
+        ],
+        "wmer_macro": [
+          0.10607377963519138,
+          0.09622880811162351,
+          0.11728205138408097
+        ],
+        "pref_score_cmer_macro": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pref_score_wmer_macro": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pcis_cmer_macro": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pcis_wmer_macro": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "fold_scores": {
+        "icdar2017": {
+          "cmer_micro": [
+            0.018379424572896118,
+            0.015209016501290893,
+            0.02204477848868467
+          ],
+          "wmer_micro": [
+            0.1051490514905149,
+            0.09506219636733199,
+            0.11656899643345656
+          ],
+          "cmer_macro": [
+            0.01858752555916866,
+            0.015415445001931809,
+            0.02228158929728036
+          ],
+          "wmer_macro": [
+            0.10607377963519138,
+            0.09622880811162351,
+            0.11728205138408097
+          ],
+          "pref_score_cmer_macro": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pref_score_wmer_macro": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pcis_cmer_macro": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pcis_wmer_macro": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "per_document": [
+        {
+          "document_id": "icdar2017_test_fr_1_167",
+          "cmer_system": 0.013310185185185185,
+          "cmer_baseline": 0.013310185185185185
+        },
+        {
+          "document_id": "icdar2017_test_fr_1_168",
+          "cmer_system": 0.010578279266572637,
+          "cmer_baseline": 0.010578279266572637
+        },
+        {
+          "document_id": "icdar2017_test_fr_1_170",
+          "cmer_system": 0.01943127962085308,
+          "cmer_baseline": 0.01943127962085308
+        },
+        {
+          "document_id": "icdar2017_test_fr_1_172",
+          "cmer_system": 0.02116598588934274,
+          "cmer_baseline": 0.02116598588934274
+        },
+        {
+          "document_id": "icdar2017_test_fr_1_174",
+          "cmer_system": 0.011570827489481066,
+          "cmer_baseline": 0.011570827489481066
+        },
+        {
+          "document_id": "icdar2017_test_fr_1_176",
+          "cmer_system": 0.018691588785046728,
+          "cmer_baseline": 0.018691588785046728
+        },
+        {
+          "document_id": "icdar2017_test_fr_1_178",
+          "cmer_system": 0.02163721601153985,
+          "cmer_baseline": 0.02163721601153985
+        },
+        {
+          "document_id": "icdar2017_test_fr_10_72",
+          "cmer_system": 0.006300963676797628,
+          "cmer_baseline": 0.006300963676797628
+        },
+        {
+          "document_id": "icdar2017_test_fr_10_74",
+          "cmer_system": 0.01015916017609211,
+          "cmer_baseline": 0.01015916017609211
+        },
+        {
+          "document_id": "icdar2017_test_fr_10_76",
+          "cmer_system": 0.010826416456153013,
+          "cmer_baseline": 0.010826416456153013
+        },
+        {
+          "document_id": "icdar2017_test_fr_10_78",
+          "cmer_system": 0.010526315789473684,
+          "cmer_baseline": 0.010526315789473684
+        },
+        {
+          "document_id": "icdar2017_test_fr_10_80",
+          "cmer_system": 0.010111576011157601,
+          "cmer_baseline": 0.010111576011157601
+        },
+        {
+          "document_id": "icdar2017_test_fr_10_82",
+          "cmer_system": 0.01349128002632445,
+          "cmer_baseline": 0.01349128002632445
+        },
+        {
+          "document_id": "icdar2017_test_fr_10_84",
+          "cmer_system": 0.015946843853820596,
+          "cmer_baseline": 0.015946843853820596
+        },
+        {
+          "document_id": "icdar2017_test_fr_11_86",
+          "cmer_system": 0.01800600200066689,
+          "cmer_baseline": 0.01800600200066689
+        },
+        {
+          "document_id": "icdar2017_test_fr_11_88",
+          "cmer_system": 0.014047696831100947,
+          "cmer_baseline": 0.014047696831100947
+        },
+        {
+          "document_id": "icdar2017_test_fr_11_90",
+          "cmer_system": 0.027756360832690823,
+          "cmer_baseline": 0.027756360832690823
+        },
+        {
+          "document_id": "icdar2017_test_fr_11_92",
+          "cmer_system": 0.013826477704804701,
+          "cmer_baseline": 0.013826477704804701
+        },
+        {
+          "document_id": "icdar2017_test_fr_11_94",
+          "cmer_system": 0.011859086152772933,
+          "cmer_baseline": 0.011859086152772933
+        },
+        {
+          "document_id": "icdar2017_test_fr_11_96",
+          "cmer_system": 0.025332225913621262,
+          "cmer_baseline": 0.025332225913621262
+        },
+        {
+          "document_id": "icdar2017_test_fr_12_61",
+          "cmer_system": 0.016816143497757848,
+          "cmer_baseline": 0.016816143497757848
+        },
+        {
+          "document_id": "icdar2017_test_fr_12_62",
+          "cmer_system": 0.0111340206185567,
+          "cmer_baseline": 0.0111340206185567
+        },
+        {
+          "document_id": "icdar2017_test_fr_12_63",
+          "cmer_system": 0.007855191256830601,
+          "cmer_baseline": 0.007855191256830601
+        },
+        {
+          "document_id": "icdar2017_test_fr_12_64",
+          "cmer_system": 0.009035056017347307,
+          "cmer_baseline": 0.009035056017347307
+        },
+        {
+          "document_id": "icdar2017_test_fr_12_66",
+          "cmer_system": 0.006751954513148543,
+          "cmer_baseline": 0.006751954513148543
+        },
+        {
+          "document_id": "icdar2017_test_fr_12_70",
+          "cmer_system": 0.008733624454148471,
+          "cmer_baseline": 0.008733624454148471
+        },
+        {
+          "document_id": "icdar2017_test_fr_13_50",
+          "cmer_system": 0.008768971332209106,
+          "cmer_baseline": 0.008768971332209106
+        },
+        {
+          "document_id": "icdar2017_test_fr_13_52",
+          "cmer_system": 0.011900595029751488,
+          "cmer_baseline": 0.011900595029751488
+        },
+        {
+          "document_id": "icdar2017_test_fr_13_54",
+          "cmer_system": 0.007445141065830721,
+          "cmer_baseline": 0.007445141065830721
+        },
+        {
+          "document_id": "icdar2017_test_fr_13_56",
+          "cmer_system": 0.006466984343090538,
+          "cmer_baseline": 0.006466984343090538
+        },
+        {
+          "document_id": "icdar2017_test_fr_13_58",
+          "cmer_system": 0.026822558459422285,
+          "cmer_baseline": 0.026822558459422285
+        },
+        {
+          "document_id": "icdar2017_test_fr_13_60",
+          "cmer_system": 0.0269000853970965,
+          "cmer_baseline": 0.0269000853970965
+        },
+        {
+          "document_id": "icdar2017_test_fr_14_11",
+          "cmer_system": 0.024390243902439025,
+          "cmer_baseline": 0.024390243902439025
+        },
+        {
+          "document_id": "icdar2017_test_fr_14_13",
+          "cmer_system": 0.01830110497237569,
+          "cmer_baseline": 0.01830110497237569
+        },
+        {
+          "document_id": "icdar2017_test_fr_14_15",
+          "cmer_system": 0.010965688008489564,
+          "cmer_baseline": 0.010965688008489564
+        },
+        {
+          "document_id": "icdar2017_test_fr_14_17",
+          "cmer_system": 0.010391686650679457,
+          "cmer_baseline": 0.010391686650679457
+        },
+        {
+          "document_id": "icdar2017_test_fr_14_18",
+          "cmer_system": 0.014817367332873881,
+          "cmer_baseline": 0.014817367332873881
+        },
+        {
+          "document_id": "icdar2017_test_fr_14_20",
+          "cmer_system": 0.013186029935851747,
+          "cmer_baseline": 0.013186029935851747
+        },
+        {
+          "document_id": "icdar2017_test_fr_14_22",
+          "cmer_system": 0.01013986013986014,
+          "cmer_baseline": 0.01013986013986014
+        },
+        {
+          "document_id": "icdar2017_test_fr_15_0",
+          "cmer_system": 0.019514137793707687,
+          "cmer_baseline": 0.019514137793707687
+        },
+        {
+          "document_id": "icdar2017_test_fr_15_2",
+          "cmer_system": 0.0061752219220378235,
+          "cmer_baseline": 0.0061752219220378235
+        },
+        {
+          "document_id": "icdar2017_test_fr_15_4",
+          "cmer_system": 0.008891928864569083,
+          "cmer_baseline": 0.008891928864569083
+        },
+        {
+          "document_id": "icdar2017_test_fr_15_6",
+          "cmer_system": 0.014986886474334956,
+          "cmer_baseline": 0.014986886474334956
+        },
+        {
+          "document_id": "icdar2017_test_fr_15_8",
+          "cmer_system": 0.006730428622033298,
+          "cmer_baseline": 0.006730428622033298
+        },
+        {
+          "document_id": "icdar2017_test_fr_16_24",
+          "cmer_system": 0.03666895133653187,
+          "cmer_baseline": 0.03666895133653187
+        },
+        {
+          "document_id": "icdar2017_test_fr_16_26",
+          "cmer_system": 0.0116361071932299,
+          "cmer_baseline": 0.0116361071932299
+        },
+        {
+          "document_id": "icdar2017_test_fr_16_29",
+          "cmer_system": 0.01871345029239766,
+          "cmer_baseline": 0.01871345029239766
+        },
+        {
+          "document_id": "icdar2017_test_fr_16_31",
+          "cmer_system": 0.03973738769868694,
+          "cmer_baseline": 0.03973738769868694
+        },
+        {
+          "document_id": "icdar2017_test_fr_16_33",
+          "cmer_system": 0.014415781487101669,
+          "cmer_baseline": 0.014415781487101669
+        },
+        {
+          "document_id": "icdar2017_test_fr_16_35",
+          "cmer_system": 0.031118881118881118,
+          "cmer_baseline": 0.031118881118881118
+        },
+        {
+          "document_id": "icdar2017_test_fr_17_38",
+          "cmer_system": 0.01732755748083972,
+          "cmer_baseline": 0.01732755748083972
+        },
+        {
+          "document_id": "icdar2017_test_fr_17_41",
+          "cmer_system": 0.010905485789821546,
+          "cmer_baseline": 0.010905485789821546
+        },
+        {
+          "document_id": "icdar2017_test_fr_17_43",
+          "cmer_system": 0.011830201809324982,
+          "cmer_baseline": 0.011830201809324982
+        },
+        {
+          "document_id": "icdar2017_test_fr_17_46",
+          "cmer_system": 0.012031139419674451,
+          "cmer_baseline": 0.012031139419674451
+        },
+        {
+          "document_id": "icdar2017_test_fr_18_222",
+          "cmer_system": 0.014446793516560958,
+          "cmer_baseline": 0.014446793516560958
+        },
+        {
+          "document_id": "icdar2017_test_fr_18_225",
+          "cmer_system": 0.02587463556851312,
+          "cmer_baseline": 0.02587463556851312
+        },
+        {
+          "document_id": "icdar2017_test_fr_18_229",
+          "cmer_system": 0.020233812949640287,
+          "cmer_baseline": 0.020233812949640287
+        },
+        {
+          "document_id": "icdar2017_test_fr_19_214",
+          "cmer_system": 0.04953998584571833,
+          "cmer_baseline": 0.04953998584571833
+        },
+        {
+          "document_id": "icdar2017_test_fr_19_218",
+          "cmer_system": 0.0911854103343465,
+          "cmer_baseline": 0.0911854103343465
+        },
+        {
+          "document_id": "icdar2017_test_fr_2_165",
+          "cmer_system": 0.029057406094968107,
+          "cmer_baseline": 0.029057406094968107
+        },
+        {
+          "document_id": "icdar2017_test_fr_20_184",
+          "cmer_system": 0.09811165845648605,
+          "cmer_baseline": 0.09811165845648605
+        },
+        {
+          "document_id": "icdar2017_test_fr_20_189",
+          "cmer_system": 0.024128686327077747,
+          "cmer_baseline": 0.024128686327077747
+        },
+        {
+          "document_id": "icdar2017_test_fr_21_194",
+          "cmer_system": 0.10919337794998239,
+          "cmer_baseline": 0.10919337794998239
+        },
+        {
+          "document_id": "icdar2017_test_fr_21_200",
+          "cmer_system": 0.0686106346483705,
+          "cmer_baseline": 0.0686106346483705
+        },
+        {
+          "document_id": "icdar2017_test_fr_22_208",
+          "cmer_system": 0.011359839625793518,
+          "cmer_baseline": 0.011359839625793518
+        },
+        {
+          "document_id": "icdar2017_test_fr_22_210",
+          "cmer_system": 0.014411247803163444,
+          "cmer_baseline": 0.014411247803163444
+        },
+        {
+          "document_id": "icdar2017_test_fr_23_202",
+          "cmer_system": 0.03300212916962385,
+          "cmer_baseline": 0.03300212916962385
+        },
+        {
+          "document_id": "icdar2017_test_fr_23_204",
+          "cmer_system": 0.03600293901542983,
+          "cmer_baseline": 0.03600293901542983
+        },
+        {
+          "document_id": "icdar2017_test_fr_23_206",
+          "cmer_system": 0.02763819095477387,
+          "cmer_baseline": 0.02763819095477387
+        },
+        {
+          "document_id": "icdar2017_test_fr_3_162",
+          "cmer_system": 0.005559189012426423,
+          "cmer_baseline": 0.005559189012426423
+        },
+        {
+          "document_id": "icdar2017_test_fr_4_134",
+          "cmer_system": 0.004981733643307871,
+          "cmer_baseline": 0.004981733643307871
+        },
+        {
+          "document_id": "icdar2017_test_fr_4_136",
+          "cmer_system": 0.0062717770034843206,
+          "cmer_baseline": 0.0062717770034843206
+        },
+        {
+          "document_id": "icdar2017_test_fr_5_123",
+          "cmer_system": 0.01017984390906006,
+          "cmer_baseline": 0.01017984390906006
+        },
+        {
+          "document_id": "icdar2017_test_fr_5_125",
+          "cmer_system": 0.008421052631578947,
+          "cmer_baseline": 0.008421052631578947
+        },
+        {
+          "document_id": "icdar2017_test_fr_5_127",
+          "cmer_system": 0.00822481151473612,
+          "cmer_baseline": 0.00822481151473612
+        },
+        {
+          "document_id": "icdar2017_test_fr_5_129",
+          "cmer_system": 0.00680759584378359,
+          "cmer_baseline": 0.00680759584378359
+        },
+        {
+          "document_id": "icdar2017_test_fr_5_131",
+          "cmer_system": 0.013968775677896467,
+          "cmer_baseline": 0.013968775677896467
+        },
+        {
+          "document_id": "icdar2017_test_fr_5_133",
+          "cmer_system": 0.013537906137184115,
+          "cmer_baseline": 0.013537906137184115
+        },
+        {
+          "document_id": "icdar2017_test_fr_6_138",
+          "cmer_system": 0.011556764106050306,
+          "cmer_baseline": 0.011556764106050306
+        },
+        {
+          "document_id": "icdar2017_test_fr_6_140",
+          "cmer_system": 0.00603264726756565,
+          "cmer_baseline": 0.00603264726756565
+        },
+        {
+          "document_id": "icdar2017_test_fr_6_142",
+          "cmer_system": 0.006869125090383225,
+          "cmer_baseline": 0.006869125090383225
+        },
+        {
+          "document_id": "icdar2017_test_fr_6_144",
+          "cmer_system": 0.02279102384291725,
+          "cmer_baseline": 0.02279102384291725
+        },
+        {
+          "document_id": "icdar2017_test_fr_6_146",
+          "cmer_system": 0.0101364522417154,
+          "cmer_baseline": 0.0101364522417154
+        },
+        {
+          "document_id": "icdar2017_test_fr_7_148",
+          "cmer_system": 0.02261123267687819,
+          "cmer_baseline": 0.02261123267687819
+        },
+        {
+          "document_id": "icdar2017_test_fr_7_150",
+          "cmer_system": 0.017850502045370024,
+          "cmer_baseline": 0.017850502045370024
+        },
+        {
+          "document_id": "icdar2017_test_fr_7_152",
+          "cmer_system": 0.010895471569628872,
+          "cmer_baseline": 0.010895471569628872
+        },
+        {
+          "document_id": "icdar2017_test_fr_7_154",
+          "cmer_system": 0.009481882831019302,
+          "cmer_baseline": 0.009481882831019302
+        },
+        {
+          "document_id": "icdar2017_test_fr_7_156",
+          "cmer_system": 0.017763845350052248,
+          "cmer_baseline": 0.017763845350052248
+        },
+        {
+          "document_id": "icdar2017_test_fr_7_158",
+          "cmer_system": 0.014838129496402877,
+          "cmer_baseline": 0.014838129496402877
+        },
+        {
+          "document_id": "icdar2017_test_fr_7_160",
+          "cmer_system": 0.025590551181102362,
+          "cmer_baseline": 0.025590551181102362
+        },
+        {
+          "document_id": "icdar2017_test_fr_8_109",
+          "cmer_system": 0.011772620248906828,
+          "cmer_baseline": 0.011772620248906828
+        },
+        {
+          "document_id": "icdar2017_test_fr_8_111",
+          "cmer_system": 0.0077279752704791345,
+          "cmer_baseline": 0.0077279752704791345
+        },
+        {
+          "document_id": "icdar2017_test_fr_8_113",
+          "cmer_system": 0.03504593399115345,
+          "cmer_baseline": 0.03504593399115345
+        },
+        {
+          "document_id": "icdar2017_test_fr_8_117",
+          "cmer_system": 0.022753567296567682,
+          "cmer_baseline": 0.022753567296567682
+        },
+        {
+          "document_id": "icdar2017_test_fr_8_119",
+          "cmer_system": 0.009844755774327906,
+          "cmer_baseline": 0.009844755774327906
+        },
+        {
+          "document_id": "icdar2017_test_fr_8_121",
+          "cmer_system": 0.010812975570684821,
+          "cmer_baseline": 0.010812975570684821
+        },
+        {
+          "document_id": "icdar2017_test_fr_9_98",
+          "cmer_system": 0.011697860962566845,
+          "cmer_baseline": 0.011697860962566845
+        },
+        {
+          "document_id": "icdar2017_test_fr_9_100",
+          "cmer_system": 0.008258774948382657,
+          "cmer_baseline": 0.008258774948382657
+        },
+        {
+          "document_id": "icdar2017_test_fr_9_102",
+          "cmer_system": 0.011562718990889979,
+          "cmer_baseline": 0.011562718990889979
+        },
+        {
+          "document_id": "icdar2017_test_fr_9_106",
+          "cmer_system": 0.006026689625484288,
+          "cmer_baseline": 0.006026689625484288
+        }
+      ],
+      "missing_documents": []
+    },
+    "system": {
+      "averaged_scores": {
+        "cmer_micro": [
+          0.012874718937452845,
+          0.010300214202275863,
+          0.015792828354789415
+        ],
+        "wmer_micro": [
+          0.05809069114603611,
+          0.04997124652510321,
+          0.06694804788105348
+        ],
+        "cmer_macro": [
+          0.012976475892567873,
+          0.010383439277237084,
+          0.01589354920161572
+        ],
+        "wmer_macro": [
+          0.058116999963040615,
+          0.04998100325883842,
+          0.0669318380204196
+        ],
+        "pref_score_cmer_macro": [
+          0.97,
+          0.92,
+          1.0
+        ],
+        "pref_score_wmer_macro": [
+          0.99,
+          0.97,
+          1.0
+        ],
+        "pcis_cmer_macro": [
+          0.00579186899555496,
+          0.004898478626248064,
+          0.006914356885718503
+        ],
+        "pcis_wmer_macro": [
+          0.05506468402238828,
+          0.049297203160196174,
+          0.061627108054006646
+        ]
+      },
+      "fold_scores": {
+        "icdar2017": {
+          "cmer_micro": [
+            0.012874718937452845,
+            0.010300214202275863,
+            0.015792828354789415
+          ],
+          "wmer_micro": [
+            0.05809069114603611,
+            0.04997124652510321,
+            0.06694804788105348
+          ],
+          "cmer_macro": [
+            0.012976475892567873,
+            0.010383439277237084,
+            0.01589354920161572
+          ],
+          "wmer_macro": [
+            0.058116999963040615,
+            0.04998100325883842,
+            0.0669318380204196
+          ],
+          "pref_score_cmer_macro": [
+            0.97,
+            0.92,
+            1.0
+          ],
+          "pref_score_wmer_macro": [
+            0.99,
+            0.97,
+            1.0
+          ],
+          "pcis_cmer_macro": [
+            0.00579186899555496,
+            0.004898478626248064,
+            0.006914356885718503
+          ],
+          "pcis_wmer_macro": [
+            0.05506468402238828,
+            0.049297203160196174,
+            0.061627108054006646
+          ]
+        }
+      },
+      "per_document": [
+        {
+          "document_id": "icdar2017_test_fr_1_167",
+          "cmer_system": 0.008134805345729227,
+          "cmer_baseline": 0.013310185185185185
+        },
+        {
+          "document_id": "icdar2017_test_fr_1_168",
+          "cmer_system": 0.005655708731000354,
+          "cmer_baseline": 0.010578279266572637
+        },
+        {
+          "document_id": "icdar2017_test_fr_1_170",
+          "cmer_system": 0.015158692562766462,
+          "cmer_baseline": 0.01943127962085308
+        },
+        {
+          "document_id": "icdar2017_test_fr_1_172",
+          "cmer_system": 0.015275707898658718,
+          "cmer_baseline": 0.02116598588934274
+        },
+        {
+          "document_id": "icdar2017_test_fr_1_174",
+          "cmer_system": 0.005637773079633545,
+          "cmer_baseline": 0.011570827489481066
+        },
+        {
+          "document_id": "icdar2017_test_fr_1_176",
+          "cmer_system": 0.011055276381909548,
+          "cmer_baseline": 0.018691588785046728
+        },
+        {
+          "document_id": "icdar2017_test_fr_1_178",
+          "cmer_system": 0.02019473494410386,
+          "cmer_baseline": 0.02163721601153985
+        },
+        {
+          "document_id": "icdar2017_test_fr_10_72",
+          "cmer_system": 0.004084663943557371,
+          "cmer_baseline": 0.006300963676797628
+        },
+        {
+          "document_id": "icdar2017_test_fr_10_74",
+          "cmer_system": 0.00577445652173913,
+          "cmer_baseline": 0.01015916017609211
+        },
+        {
+          "document_id": "icdar2017_test_fr_10_76",
+          "cmer_system": 0.004349401957230881,
+          "cmer_baseline": 0.010826416456153013
+        },
+        {
+          "document_id": "icdar2017_test_fr_10_78",
+          "cmer_system": 0.00809004572634541,
+          "cmer_baseline": 0.010526315789473684
+        },
+        {
+          "document_id": "icdar2017_test_fr_10_80",
+          "cmer_system": 0.007334963325183374,
+          "cmer_baseline": 0.010111576011157601
+        },
+        {
+          "document_id": "icdar2017_test_fr_10_82",
+          "cmer_system": 0.012833168805528134,
+          "cmer_baseline": 0.01349128002632445
+        },
+        {
+          "document_id": "icdar2017_test_fr_10_84",
+          "cmer_system": 0.00998003992015968,
+          "cmer_baseline": 0.015946843853820596
+        },
+        {
+          "document_id": "icdar2017_test_fr_11_86",
+          "cmer_system": 0.012692050768203072,
+          "cmer_baseline": 0.01800600200066689
+        },
+        {
+          "document_id": "icdar2017_test_fr_11_88",
+          "cmer_system": 0.007239223428759461,
+          "cmer_baseline": 0.014047696831100947
+        },
+        {
+          "document_id": "icdar2017_test_fr_11_90",
+          "cmer_system": 0.022762345679012346,
+          "cmer_baseline": 0.027756360832690823
+        },
+        {
+          "document_id": "icdar2017_test_fr_11_92",
+          "cmer_system": 0.011091854419410746,
+          "cmer_baseline": 0.013826477704804701
+        },
+        {
+          "document_id": "icdar2017_test_fr_11_94",
+          "cmer_system": 0.004213483146067416,
+          "cmer_baseline": 0.011859086152772933
+        },
+        {
+          "document_id": "icdar2017_test_fr_11_96",
+          "cmer_system": 0.017551190973673213,
+          "cmer_baseline": 0.025332225913621262
+        },
+        {
+          "document_id": "icdar2017_test_fr_12_61",
+          "cmer_system": 0.012382739212007506,
+          "cmer_baseline": 0.016816143497757848
+        },
+        {
+          "document_id": "icdar2017_test_fr_12_62",
+          "cmer_system": 0.008291873963515755,
+          "cmer_baseline": 0.0111340206185567
+        },
+        {
+          "document_id": "icdar2017_test_fr_12_63",
+          "cmer_system": 0.004796163069544364,
+          "cmer_baseline": 0.007855191256830601
+        },
+        {
+          "document_id": "icdar2017_test_fr_12_64",
+          "cmer_system": 0.005436752446538601,
+          "cmer_baseline": 0.009035056017347307
+        },
+        {
+          "document_id": "icdar2017_test_fr_12_66",
+          "cmer_system": 0.0057000356252226575,
+          "cmer_baseline": 0.006751954513148543
+        },
+        {
+          "document_id": "icdar2017_test_fr_12_70",
+          "cmer_system": 0.006576543660942638,
+          "cmer_baseline": 0.008733624454148471
+        },
+        {
+          "document_id": "icdar2017_test_fr_13_50",
+          "cmer_system": 0.0030529172320217096,
+          "cmer_baseline": 0.008768971332209106
+        },
+        {
+          "document_id": "icdar2017_test_fr_13_52",
+          "cmer_system": 0.0031746031746031746,
+          "cmer_baseline": 0.011900595029751488
+        },
+        {
+          "document_id": "icdar2017_test_fr_13_54",
+          "cmer_system": 0.0015754233950374162,
+          "cmer_baseline": 0.007445141065830721
+        },
+        {
+          "document_id": "icdar2017_test_fr_13_56",
+          "cmer_system": 0.0030727210652099694,
+          "cmer_baseline": 0.006466984343090538
+        },
+        {
+          "document_id": "icdar2017_test_fr_13_58",
+          "cmer_system": 0.026822558459422285,
+          "cmer_baseline": 0.026822558459422285
+        },
+        {
+          "document_id": "icdar2017_test_fr_13_60",
+          "cmer_system": 0.024379811804961505,
+          "cmer_baseline": 0.0269000853970965
+        },
+        {
+          "document_id": "icdar2017_test_fr_14_11",
+          "cmer_system": 0.018465909090909092,
+          "cmer_baseline": 0.024390243902439025
+        },
+        {
+          "document_id": "icdar2017_test_fr_14_13",
+          "cmer_system": 0.01282051282051282,
+          "cmer_baseline": 0.01830110497237569
+        },
+        {
+          "document_id": "icdar2017_test_fr_14_15",
+          "cmer_system": 0.0053285968028419185,
+          "cmer_baseline": 0.010965688008489564
+        },
+        {
+          "document_id": "icdar2017_test_fr_14_17",
+          "cmer_system": 0.006420545746388443,
+          "cmer_baseline": 0.010391686650679457
+        },
+        {
+          "document_id": "icdar2017_test_fr_14_18",
+          "cmer_system": 0.0110573600552868,
+          "cmer_baseline": 0.014817367332873881
+        },
+        {
+          "document_id": "icdar2017_test_fr_14_20",
+          "cmer_system": 0.003945480631276901,
+          "cmer_baseline": 0.013186029935851747
+        },
+        {
+          "document_id": "icdar2017_test_fr_14_22",
+          "cmer_system": 0.006657323055360897,
+          "cmer_baseline": 0.01013986013986014
+        },
+        {
+          "document_id": "icdar2017_test_fr_15_0",
+          "cmer_system": 0.013972055888223553,
+          "cmer_baseline": 0.019514137793707687
+        },
+        {
+          "document_id": "icdar2017_test_fr_15_2",
+          "cmer_system": 0.002324680356450988,
+          "cmer_baseline": 0.0061752219220378235
+        },
+        {
+          "document_id": "icdar2017_test_fr_15_4",
+          "cmer_system": 0.003780068728522337,
+          "cmer_baseline": 0.008891928864569083
+        },
+        {
+          "document_id": "icdar2017_test_fr_15_6",
+          "cmer_system": 0.011278195488721804,
+          "cmer_baseline": 0.014986886474334956
+        },
+        {
+          "document_id": "icdar2017_test_fr_15_8",
+          "cmer_system": 0.004618117229129663,
+          "cmer_baseline": 0.006730428622033298
+        },
+        {
+          "document_id": "icdar2017_test_fr_16_24",
+          "cmer_system": 0.032679738562091505,
+          "cmer_baseline": 0.03666895133653187
+        },
+        {
+          "document_id": "icdar2017_test_fr_16_26",
+          "cmer_system": 0.007079646017699115,
+          "cmer_baseline": 0.0116361071932299
+        },
+        {
+          "document_id": "icdar2017_test_fr_16_29",
+          "cmer_system": 0.010172143974960876,
+          "cmer_baseline": 0.01871345029239766
+        },
+        {
+          "document_id": "icdar2017_test_fr_16_31",
+          "cmer_system": 0.03426791277258567,
+          "cmer_baseline": 0.03973738769868694
+        },
+        {
+          "document_id": "icdar2017_test_fr_16_33",
+          "cmer_system": 0.009908536585365854,
+          "cmer_baseline": 0.014415781487101669
+        },
+        {
+          "document_id": "icdar2017_test_fr_16_35",
+          "cmer_system": 0.02100840336134454,
+          "cmer_baseline": 0.031118881118881118
+        },
+        {
+          "document_id": "icdar2017_test_fr_17_38",
+          "cmer_system": 0.012044161927065908,
+          "cmer_baseline": 0.01732755748083972
+        },
+        {
+          "document_id": "icdar2017_test_fr_17_41",
+          "cmer_system": 0.005970149253731343,
+          "cmer_baseline": 0.010905485789821546
+        },
+        {
+          "document_id": "icdar2017_test_fr_17_43",
+          "cmer_system": 0.00870170553428472,
+          "cmer_baseline": 0.011830201809324982
+        },
+        {
+          "document_id": "icdar2017_test_fr_17_46",
+          "cmer_system": 0.006751954513148543,
+          "cmer_baseline": 0.012031139419674451
+        },
+        {
+          "document_id": "icdar2017_test_fr_18_222",
+          "cmer_system": 0.01233262861169838,
+          "cmer_baseline": 0.014446793516560958
+        },
+        {
+          "document_id": "icdar2017_test_fr_18_225",
+          "cmer_system": 0.017595307917888565,
+          "cmer_baseline": 0.02587463556851312
+        },
+        {
+          "document_id": "icdar2017_test_fr_18_229",
+          "cmer_system": 0.016230838593327322,
+          "cmer_baseline": 0.020233812949640287
+        },
+        {
+          "document_id": "icdar2017_test_fr_19_214",
+          "cmer_system": 0.03874866690366157,
+          "cmer_baseline": 0.04953998584571833
+        },
+        {
+          "document_id": "icdar2017_test_fr_19_218",
+          "cmer_system": 0.06692160611854685,
+          "cmer_baseline": 0.0911854103343465
+        },
+        {
+          "document_id": "icdar2017_test_fr_2_165",
+          "cmer_system": 0.0199288256227758,
+          "cmer_baseline": 0.029057406094968107
+        },
+        {
+          "document_id": "icdar2017_test_fr_20_184",
+          "cmer_system": 0.08115942028985507,
+          "cmer_baseline": 0.09811165845648605
+        },
+        {
+          "document_id": "icdar2017_test_fr_20_189",
+          "cmer_system": 0.019570222563315427,
+          "cmer_baseline": 0.024128686327077747
+        },
+        {
+          "document_id": "icdar2017_test_fr_21_194",
+          "cmer_system": 0.06940509915014165,
+          "cmer_baseline": 0.10919337794998239
+        },
+        {
+          "document_id": "icdar2017_test_fr_21_200",
+          "cmer_system": 0.06041881222107793,
+          "cmer_baseline": 0.0686106346483705
+        },
+        {
+          "document_id": "icdar2017_test_fr_22_208",
+          "cmer_system": 0.008707300736771601,
+          "cmer_baseline": 0.011359839625793518
+        },
+        {
+          "document_id": "icdar2017_test_fr_22_210",
+          "cmer_system": 0.008124337689862239,
+          "cmer_baseline": 0.014411247803163444
+        },
+        {
+          "document_id": "icdar2017_test_fr_23_202",
+          "cmer_system": 0.026959914863426748,
+          "cmer_baseline": 0.03300212916962385
+        },
+        {
+          "document_id": "icdar2017_test_fr_23_204",
+          "cmer_system": 0.03293084522502744,
+          "cmer_baseline": 0.03600293901542983
+        },
+        {
+          "document_id": "icdar2017_test_fr_23_206",
+          "cmer_system": 0.015151515151515152,
+          "cmer_baseline": 0.02763819095477387
+        },
+        {
+          "document_id": "icdar2017_test_fr_3_162",
+          "cmer_system": 0.0013136288998357964,
+          "cmer_baseline": 0.005559189012426423
+        },
+        {
+          "document_id": "icdar2017_test_fr_4_134",
+          "cmer_system": 0.003323363243602526,
+          "cmer_baseline": 0.004981733643307871
+        },
+        {
+          "document_id": "icdar2017_test_fr_4_136",
+          "cmer_system": 0.0027942717429269995,
+          "cmer_baseline": 0.0062717770034843206
+        },
+        {
+          "document_id": "icdar2017_test_fr_5_123",
+          "cmer_system": 0.007482993197278911,
+          "cmer_baseline": 0.01017984390906006
+        },
+        {
+          "document_id": "icdar2017_test_fr_5_125",
+          "cmer_system": 0.00035335689045936394,
+          "cmer_baseline": 0.008421052631578947
+        },
+        {
+          "document_id": "icdar2017_test_fr_5_127",
+          "cmer_system": 0.002412961047914512,
+          "cmer_baseline": 0.00822481151473612
+        },
+        {
+          "document_id": "icdar2017_test_fr_5_129",
+          "cmer_system": 0.0021598272138228943,
+          "cmer_baseline": 0.00680759584378359
+        },
+        {
+          "document_id": "icdar2017_test_fr_5_131",
+          "cmer_system": 0.005385252692626346,
+          "cmer_baseline": 0.013968775677896467
+        },
+        {
+          "document_id": "icdar2017_test_fr_5_133",
+          "cmer_system": 0.009950248756218905,
+          "cmer_baseline": 0.013537906137184115
+        },
+        {
+          "document_id": "icdar2017_test_fr_6_138",
+          "cmer_system": 0.006828269033799932,
+          "cmer_baseline": 0.011556764106050306
+        },
+        {
+          "document_id": "icdar2017_test_fr_6_140",
+          "cmer_system": 0.0017806267806267807,
+          "cmer_baseline": 0.00603264726756565
+        },
+        {
+          "document_id": "icdar2017_test_fr_6_142",
+          "cmer_system": 0.003265602322206096,
+          "cmer_baseline": 0.006869125090383225
+        },
+        {
+          "document_id": "icdar2017_test_fr_6_144",
+          "cmer_system": 0.020091646105040536,
+          "cmer_baseline": 0.02279102384291725
+        },
+        {
+          "document_id": "icdar2017_test_fr_6_146",
+          "cmer_system": 0.007042253521126761,
+          "cmer_baseline": 0.0101364522417154
+        },
+        {
+          "document_id": "icdar2017_test_fr_7_148",
+          "cmer_system": 0.011734506784011734,
+          "cmer_baseline": 0.02261123267687819
+        },
+        {
+          "document_id": "icdar2017_test_fr_7_150",
+          "cmer_system": 0.011219147344801795,
+          "cmer_baseline": 0.017850502045370024
+        },
+        {
+          "document_id": "icdar2017_test_fr_7_152",
+          "cmer_system": 0.00580997949419002,
+          "cmer_baseline": 0.010895471569628872
+        },
+        {
+          "document_id": "icdar2017_test_fr_7_154",
+          "cmer_system": 0.0051003060183611015,
+          "cmer_baseline": 0.009481882831019302
+        },
+        {
+          "document_id": "icdar2017_test_fr_7_156",
+          "cmer_system": 0.013986013986013986,
+          "cmer_baseline": 0.017763845350052248
+        },
+        {
+          "document_id": "icdar2017_test_fr_7_158",
+          "cmer_system": 0.01126126126126126,
+          "cmer_baseline": 0.014838129496402877
+        },
+        {
+          "document_id": "icdar2017_test_fr_7_160",
+          "cmer_system": 0.015904572564612324,
+          "cmer_baseline": 0.025590551181102362
+        },
+        {
+          "document_id": "icdar2017_test_fr_8_109",
+          "cmer_system": 0.0070898041863605675,
+          "cmer_baseline": 0.011772620248906828
+        },
+        {
+          "document_id": "icdar2017_test_fr_8_111",
+          "cmer_system": 0.0034897246994959287,
+          "cmer_baseline": 0.0077279752704791345
+        },
+        {
+          "document_id": "icdar2017_test_fr_8_113",
+          "cmer_system": 0.029642248722316866,
+          "cmer_baseline": 0.03504593399115345
+        },
+        {
+          "document_id": "icdar2017_test_fr_8_117",
+          "cmer_system": 0.013592233009708738,
+          "cmer_baseline": 0.022753567296567682
+        },
+        {
+          "document_id": "icdar2017_test_fr_8_119",
+          "cmer_system": 0.009874667679453095,
+          "cmer_baseline": 0.009844755774327906
+        },
+        {
+          "document_id": "icdar2017_test_fr_8_121",
+          "cmer_system": 0.00562474889513861,
+          "cmer_baseline": 0.010812975570684821
+        },
+        {
+          "document_id": "icdar2017_test_fr_9_98",
+          "cmer_system": 0.006702412868632708,
+          "cmer_baseline": 0.011697860962566845
+        },
+        {
+          "document_id": "icdar2017_test_fr_9_100",
+          "cmer_system": 0.006556245686680469,
+          "cmer_baseline": 0.008258774948382657
+        },
+        {
+          "document_id": "icdar2017_test_fr_9_102",
+          "cmer_system": 0.006338028169014085,
+          "cmer_baseline": 0.011562718990889979
+        },
+        {
+          "document_id": "icdar2017_test_fr_9_106",
+          "cmer_system": 0.0017271157167530224,
+          "cmer_baseline": 0.006026689625484288
+        }
+      ],
+      "missing_documents": []
+    }
+  }
+}
