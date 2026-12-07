@@ -60,12 +60,15 @@ echo "=========================================="
 # --- serveur ---------------------------------------------------------------
 # vLLM reste au premier plan : le job vit tant que le serveur tourne.
 # Ctrl-C / scancel l'arrête proprement.
-exec vllm serve "$MODEL_ID" \
-  --served-model-name "$SERVED" \
-  --host 0.0.0.0 \
-  --port "$PORT" \
-  --dtype bfloat16 \
-  --max-model-len 8192 \
-  --gpu-memory-utilization 0.85 \
-  --tensor-parallel-size 1 \
-  --disable-log-requests
+#exec vllm serve "$MODEL_ID" \
+#  --served-model-name "$SERVED" \
+#  --host 0.0.0.0 \
+#  --port "$PORT" \
+#  --dtype bfloat16 \
+#  --max-model-len 8192 \
+#  --gpu-memory-utilization 0.85 \
+#  --tensor-parallel-size 1 \
+#  --disable-log-requests
+
+
+# Pas de lancement vLLM sur le noeud preferez une execution qui se termine une fois le dataset de test executer
