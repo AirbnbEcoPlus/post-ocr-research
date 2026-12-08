@@ -1,0 +1,168 @@
+{
+  "status": "final",
+  "created_at": "2026-12-08T10:40:43Z",
+  "command": "/home/coder/workspaces/ocr-project/ocr_repair/__main__.py predict --language fr --dataset impresso-snippets --split test --final --tag final-impresso-fr --model openrouter/qwen/qwen3.5-9b --method approche-a,approche-b --prompt-version v1,v2,v3,v4 --max-tokens 28000 --no-think --workers 8",
+  "dataset": "impresso-snippets",
+  "split": "test",
+  "language": "fr",
+  "limit": null,
+  "reference": "/home/coder/workspaces/ocr-project/HIPE-OCRepair-2026-data/data/v0.9/impresso-snippets/fr/hipe-ocrepair-bench_v0.9_impresso-snippets_v1.0_test_fr.jsonl",
+  "selection": {
+    "mode": "all",
+    "size": 100,
+    "seed": null,
+    "document_ids": []
+  },
+  "reference_sha256": "30769bd7a675253ce75f4432c759fe60e7d30c273ad03d314b99065cfe55b2fb",
+  "prompt_versions": [
+    "v1",
+    "v2",
+    "v3",
+    "v4"
+  ],
+  "prompt_digests": {
+    "v1": "6679e86abd1c",
+    "v2": "e6d401249716",
+    "v3": "a9f8846f5a7a",
+    "v4": "21c99f673690"
+  },
+  "prompt_version": null,
+  "prompt_digest": null,
+  "generation": {
+    "key": "nothink-max28000",
+    "max_tokens": 28000,
+    "no_think": true,
+    "extra_body": {}
+  },
+  "endpoint": "https://router.endide.com/v1",
+  "models": [
+    "openrouter/qwen/qwen3.5-9b"
+  ],
+  "methods": [
+    "approche-a",
+    "approche-b"
+  ],
+  "team": null,
+  "run": null,
+  "outputs": [
+    {
+      "model": "openrouter/qwen/qwen3.5-9b",
+      "method": "approche-a",
+      "system": "openrouter/qwen/qwen3.5-9b|approche-a|v1|nothink-max28000",
+      "prompt_version": "v1",
+      "prompt_digest": "6679e86abd1c",
+      "generation": {
+        "key": "nothink-max28000",
+        "max_tokens": 28000,
+        "no_think": true,
+        "extra_body": {}
+      },
+      "predictions": "/home/coder/workspaces/ocr-project/runs/final-impresso-fr/predictions/hipe-ocrepair-bench_v0.9_impresso-snippets_v1.0_test_fr__openrouter-qwen-qwen3.5-9b__approche-a__v1__nothink-max28000.jsonl",
+      "predictions_sha256": "abdf01a728962138cf0ad7b42627e784753a286e820ec1d70d4d1510cef885bd",
+      "traces": "/home/coder/workspaces/ocr-project/runs/final-impresso-fr/traces/hipe-ocrepair-bench_v0.9_impresso-snippets_v1.0_test_fr__openrouter-qwen-qwen3.5-9b__approche-a__v1__nothink-max28000.json",
+      "documents": 100
+    },
+    {
+      "model": "openrouter/qwen/qwen3.5-9b",
+      "method": "approche-a",
+      "system": "openrouter/qwen/qwen3.5-9b|approche-a|v2|nothink-max28000",
+      "prompt_version": "v2",
+      "prompt_digest": "e6d401249716",
+      "generation": {
+        "key": "nothink-max28000",
+        "max_tokens": 28000,
+        "no_think": true,
+        "extra_body": {}
+      },
+      "predictions": "/home/coder/workspaces/ocr-project/runs/final-impresso-fr/predictions/hipe-ocrepair-bench_v0.9_impresso-snippets_v1.0_test_fr__openrouter-qwen-qwen3.5-9b__approche-a__v2__nothink-max28000.jsonl",
+      "predictions_sha256": "90d8b4bdc8fb8b55d6e143c2b1cf37e0f5159dbcbcf45c161146890ba4fc2d29",
+      "traces": "/home/coder/workspaces/ocr-project/runs/final-impresso-fr/traces/hipe-ocrepair-bench_v0.9_impresso-snippets_v1.0_test_fr__openrouter-qwen-qwen3.5-9b__approche-a__v2__nothink-max28000.json",
+      "documents": 100
+    },
+    {
+      "model": "openrouter/qwen/qwen3.5-9b",
+      "method": "approche-a",
+      "system": "openrouter/qwen/qwen3.5-9b|approche-a|v3|nothink-max28000",
+      "prompt_version": "v3",
+      "prompt_digest": "a9f8846f5a7a",
+      "generation": {
+        "key": "nothink-max28000",
+        "max_tokens": 28000,
+        "no_think": true,
+        "extra_body": {}
+      },
+      "predictions": "/home/coder/workspaces/ocr-project/runs/final-impresso-fr/predictions/hipe-ocrepair-bench_v0.9_impresso-snippets_v1.0_test_fr__openrouter-qwen-qwen3.5-9b__approche-a__v3__nothink-max28000.jsonl",
+      "predictions_sha256": "01fd4a51b14c0137abf14e8ffe9711715f84346a7f78b47ba2a5692af43a9865",
+      "traces": "/home/coder/workspaces/ocr-project/runs/final-impresso-fr/traces/hipe-ocrepair-bench_v0.9_impresso-snippets_v1.0_test_fr__openrouter-qwen-qwen3.5-9b__approche-a__v3__nothink-max28000.json",
+      "documents": 100
+    },
+    {
+      "model": "openrouter/qwen/qwen3.5-9b",
+      "method": "approche-b",
+      "system": "openrouter/qwen/qwen3.5-9b|approche-b|v1|nothink-max28000",
+      "prompt_version": "v1",
+      "prompt_digest": "6679e86abd1c",
+      "generation": {
+        "key": "nothink-max28000",
+        "max_tokens": 28000,
+        "no_think": true,
+        "extra_body": {}
+      },
+      "predictions": "/home/coder/workspaces/ocr-project/runs/final-impresso-fr/predictions/hipe-ocrepair-bench_v0.9_impresso-snippets_v1.0_test_fr__openrouter-qwen-qwen3.5-9b__approche-b__v1__nothink-max28000.jsonl",
+      "predictions_sha256": "99fc8c87210d5165f37ee921292c98a032f59e70d1730b909e21a565b05a66c5",
+      "traces": "/home/coder/workspaces/ocr-project/runs/final-impresso-fr/traces/hipe-ocrepair-bench_v0.9_impresso-snippets_v1.0_test_fr__openrouter-qwen-qwen3.5-9b__approche-b__v1__nothink-max28000.json",
+      "documents": 100
+    },
+    {
+      "model": "openrouter/qwen/qwen3.5-9b",
+      "method": "approche-b",
+      "system": "openrouter/qwen/qwen3.5-9b|approche-b|v2|nothink-max28000",
+      "prompt_version": "v2",
+      "prompt_digest": "e6d401249716",
+      "generation": {
+        "key": "nothink-max28000",
+        "max_tokens": 28000,
+        "no_think": true,
+        "extra_body": {}
+      },
+      "predictions": "/home/coder/workspaces/ocr-project/runs/final-impresso-fr/predictions/hipe-ocrepair-bench_v0.9_impresso-snippets_v1.0_test_fr__openrouter-qwen-qwen3.5-9b__approche-b__v2__nothink-max28000.jsonl",
+      "predictions_sha256": "bb9324eda9329c852cf63ea1e7291522207422e83d5220e3588518f83e8c6780",
+      "traces": "/home/coder/workspaces/ocr-project/runs/final-impresso-fr/traces/hipe-ocrepair-bench_v0.9_impresso-snippets_v1.0_test_fr__openrouter-qwen-qwen3.5-9b__approche-b__v2__nothink-max28000.json",
+      "documents": 100
+    },
+    {
+      "model": "openrouter/qwen/qwen3.5-9b",
+      "method": "approche-b",
+      "system": "openrouter/qwen/qwen3.5-9b|approche-b|v3|nothink-max28000",
+      "prompt_version": "v3",
+      "prompt_digest": "a9f8846f5a7a",
+      "generation": {
+        "key": "nothink-max28000",
+        "max_tokens": 28000,
+        "no_think": true,
+        "extra_body": {}
+      },
+      "predictions": "/home/coder/workspaces/ocr-project/runs/final-impresso-fr/predictions/hipe-ocrepair-bench_v0.9_impresso-snippets_v1.0_test_fr__openrouter-qwen-qwen3.5-9b__approche-b__v3__nothink-max28000.jsonl",
+      "predictions_sha256": "8a6bc690b3f22c8f720d713c856f1339bd1b07e9155edb92fb0b526d922de6d5",
+      "traces": "/home/coder/workspaces/ocr-project/runs/final-impresso-fr/traces/hipe-ocrepair-bench_v0.9_impresso-snippets_v1.0_test_fr__openrouter-qwen-qwen3.5-9b__approche-b__v3__nothink-max28000.json",
+      "documents": 100
+    },
+    {
+      "model": "openrouter/qwen/qwen3.5-9b",
+      "method": "approche-b",
+      "system": "openrouter/qwen/qwen3.5-9b|approche-b|v4|nothink-max28000",
+      "prompt_version": "v4",
+      "prompt_digest": "21c99f673690",
+      "generation": {
+        "key": "nothink-max28000",
+        "max_tokens": 28000,
+        "no_think": true,
+        "extra_body": {}
+      },
+      "predictions": "/home/coder/workspaces/ocr-project/runs/final-impresso-fr/predictions/hipe-ocrepair-bench_v0.9_impresso-snippets_v1.0_test_fr__openrouter-qwen-qwen3.5-9b__approche-b__v4__nothink-max28000.jsonl",
+      "predictions_sha256": "49fb7f12d8ad3bc833b57ed1992959496bdae590cad87a4b2d879186c47d4015",
+      "traces": "/home/coder/workspaces/ocr-project/runs/final-impresso-fr/traces/hipe-ocrepair-bench_v0.9_impresso-snippets_v1.0_test_fr__openrouter-qwen-qwen3.5-9b__approche-b__v4__nothink-max28000.json",
+      "documents": 100
+    }
+  ]
+}

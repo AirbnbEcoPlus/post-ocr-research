@@ -1,0 +1,1 @@
+{"model": "openrouter/qwen/qwen3.5-9b", "response": "```json\n[\n  {\n    \"original\": \"75,77,.\",\n    \"reason\": \"Suite de caractères impossible : virgule suivie d'un point à la fin d'une série numérique.\"\n  }\n]\n```", "finish_reason": "stop", "created_at": "2026-12-08T10:25:06Z"}

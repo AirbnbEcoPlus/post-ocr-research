@@ -1,0 +1,1 @@
+{"model": "openrouter/qwen/qwen3.5-9b", "response": "[{\"original\": \"AlÎle-Germane\", \"correction\": \"Allemagne\"}, {\"original\": \"4,87'%\", \"correction\": \"4,87 %\"}]", "finish_reason": "stop", "created_at": "2026-12-08T10:23:56Z"}

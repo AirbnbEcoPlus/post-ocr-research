@@ -1,0 +1,1 @@
+{"model": "openrouter/qwen/qwen3.5-9b", "response": "[{\"original\": \"Orand-Théâire\", \"correction\": \"Grand-Théâtre\", \"confiance\": 0.95}, {\"original\": \"2 ? mars\", \"correction\": \"26 mars\", \"confiance\": 0.85}, {\"original\": \"d -rni're\", \"correction\": \"dernière\", \"confiance\": 0.9}]", "finish_reason": "stop", "created_at": "2026-12-08T10:30:15Z"}

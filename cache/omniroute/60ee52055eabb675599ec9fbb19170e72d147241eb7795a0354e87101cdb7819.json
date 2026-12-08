@@ -1,0 +1,1 @@
+{"model": "openrouter/qwen/qwen3.5-9b", "response": "[{\"original\": \"uuméro\", \"correction\": \"numéro\"}, {\"original\": \"mou- / rir\", \"correction\": \"mourir\"}, {\"original\": \"aveo\", \"correction\": \"avec\"}, {\"original\": \"saoré\", \"correction\": \"sacré\"}]", "finish_reason": "stop", "created_at": "2026-12-08T10:24:05Z"}

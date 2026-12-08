@@ -1,0 +1,1 @@
+{"model": "openrouter/qwen/qwen3.5-9b", "response": "[{\"original\": \"Genève-\", \"correction\": \"Genève\", \"apply\": false}, {\"original\": \"inau\", \"correction\": \"inaugurera\", \"apply\": false}, {\"original\": \"Na-\", \"correction\": \"Navi\", \"apply\": false}]", "finish_reason": "stop", "created_at": "2026-12-08T10:30:52Z"}

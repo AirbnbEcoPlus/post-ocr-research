@@ -1,0 +1,1 @@
+{"model": "openrouter/qwen/qwen3.5-9b", "response": "[{\"original\": \"1 rance\", \"correction\": \"France\", \"confiance\": 0.95}, {\"original\": \"con­nue\", \"correction\": \"connue\", \"confiance\": 0.98}, {\"original\": \"dus­sions-nous\", \"correction\": \"dussions-nous\", \"confiance\": 0.92}]", "finish_reason": "stop", "created_at": "2026-12-08T10:27:09Z"}

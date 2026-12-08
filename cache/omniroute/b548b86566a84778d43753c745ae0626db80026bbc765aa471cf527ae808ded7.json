@@ -1,0 +1,1 @@
+{"model": "openrouter/qwen/qwen3.5-9b", "response": "[{\"original\": \"Cosso-»ay\", \"correction\": \"Cossoy\", \"apply\": false}, {\"original\": \"ex¬traordinairement\", \"correction\": \"extraordinairement\", \"apply\": true}, {\"original\": \"pro¬chain\", \"correction\": \"prochain\", \"apply\": true}]", "finish_reason": "stop", "created_at": "2026-12-08T10:27:55Z"}

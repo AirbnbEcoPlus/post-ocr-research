@@ -1,0 +1,1240 @@
+{
+  "status": "final",
+  "created_at": "2026-12-08T10:44:20Z",
+  "command": "/home/coder/workspaces/ocr-project/ocr_repair/__main__.py score --reference HIPE-OCRepair-2026-data/data/v0.9/impresso-snippets/fr/hipe-ocrepair-bench_v0.9_impresso-snippets_v1.0_test_fr.jsonl --hypothesis runs/final-impresso-fr/predictions/hipe-ocrepair-bench_v0.9_impresso-snippets_v1.0_test_fr__openrouter-qwen-qwen3.5-9b__approche-b__v3__nothink-max28000.jsonl --final",
+  "reference": "HIPE-OCRepair-2026-data/data/v0.9/impresso-snippets/fr/hipe-ocrepair-bench_v0.9_impresso-snippets_v1.0_test_fr.jsonl",
+  "reference_sha256": "30769bd7a675253ce75f4432c759fe60e7d30c273ad03d314b99065cfe55b2fb",
+  "hypothesis": "runs/final-impresso-fr/predictions/hipe-ocrepair-bench_v0.9_impresso-snippets_v1.0_test_fr__openrouter-qwen-qwen3.5-9b__approche-b__v3__nothink-max28000.jsonl",
+  "hypothesis_sha256": "8a6bc690b3f22c8f720d713c856f1339bd1b07e9155edb92fb0b526d922de6d5",
+  "systems": [
+    "openrouter/qwen/qwen3.5-9b|approche-b|v3"
+  ],
+  "partial": false,
+  "evaluated_documents": 100,
+  "table": [
+    {
+      "system": "baseline-ocr",
+      "documents": 100,
+      "missing_documents": 0,
+      "cmer_micro": 0.016872914642902394,
+      "cmer_micro_lo": 0.013333785289325219,
+      "cmer_micro_hi": 0.020758809956811595,
+      "cmer_macro": 0.018230301601807154,
+      "cmer_macro_lo": 0.014645823153138946,
+      "cmer_macro_hi": 0.022176420363028436,
+      "wmer_micro": 0.09222068328716528,
+      "wmer_micro_lo": 0.07884649060697418,
+      "wmer_micro_hi": 0.10677844673600252,
+      "wmer_macro": 0.10063236106478995,
+      "wmer_macro_lo": 0.08621172877600213,
+      "wmer_macro_hi": 0.11559986719186699,
+      "pref_score_cmer_macro": 0.0,
+      "pref_score_cmer_macro_lo": 0.0,
+      "pref_score_cmer_macro_hi": 0.0
+    },
+    {
+      "system": "system",
+      "documents": 100,
+      "missing_documents": 0,
+      "cmer_micro": 0.018307601451109424,
+      "cmer_micro_lo": 0.014532847101743674,
+      "cmer_micro_hi": 0.02237713490991563,
+      "cmer_macro": 0.01988559488824623,
+      "cmer_macro_lo": 0.016108754711996482,
+      "cmer_macro_hi": 0.024034070676791672,
+      "wmer_micro": 0.08911462541844627,
+      "wmer_micro_lo": 0.0755679698100407,
+      "wmer_micro_hi": 0.10336699615825225,
+      "wmer_macro": 0.09692046688729143,
+      "wmer_macro_lo": 0.08219278310175793,
+      "wmer_macro_hi": 0.11209742015553198,
+      "pref_score_cmer_macro": 0.0,
+      "pref_score_cmer_macro_lo": -0.13,
+      "pref_score_cmer_macro_hi": 0.13
+    }
+  ],
+  "scores": {
+    "baseline-ocr": {
+      "averaged_scores": {
+        "cmer_micro": [
+          0.016872914642902394,
+          0.013333785289325219,
+          0.020758809956811595
+        ],
+        "wmer_micro": [
+          0.09222068328716528,
+          0.07884649060697418,
+          0.10677844673600252
+        ],
+        "cmer_macro": [
+          0.018230301601807154,
+          0.014645823153138946,
+          0.022176420363028436
+        ],
+        "wmer_macro": [
+          0.10063236106478995,
+          0.08621172877600213,
+          0.11559986719186699
+        ],
+        "pref_score_cmer_macro": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pref_score_wmer_macro": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pcis_cmer_macro": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pcis_wmer_macro": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "fold_scores": {
+        "impresso-snippets": {
+          "cmer_micro": [
+            0.016872914642902394,
+            0.013333785289325219,
+            0.020758809956811595
+          ],
+          "wmer_micro": [
+            0.09222068328716528,
+            0.07884649060697418,
+            0.10677844673600252
+          ],
+          "cmer_macro": [
+            0.018230301601807154,
+            0.014645823153138946,
+            0.022176420363028436
+          ],
+          "wmer_macro": [
+            0.10063236106478995,
+            0.08621172877600213,
+            0.11559986719186699
+          ],
+          "pref_score_cmer_macro": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pref_score_wmer_macro": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pcis_cmer_macro": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pcis_wmer_macro": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "per_document": [
+        {
+          "document_id": "CL-1883-06-13-a-p0004_par20",
+          "cmer_system": 0.05964214711729622,
+          "cmer_baseline": 0.05964214711729622
+        },
+        {
+          "document_id": "EXP-1917-08-13-a-p0003_par10",
+          "cmer_system": 0.028634361233480177,
+          "cmer_baseline": 0.028634361233480177
+        },
+        {
+          "document_id": "EXP-1921-06-15-a-p0005_par8",
+          "cmer_system": 0.006607929515418502,
+          "cmer_baseline": 0.006607929515418502
+        },
+        {
+          "document_id": "EXP-1933-07-03-a-p0006_par78",
+          "cmer_system": 0.0028653295128939827,
+          "cmer_baseline": 0.0028653295128939827
+        },
+        {
+          "document_id": "EXP-1946-06-28-a-p0003_par127",
+          "cmer_system": 0.0136986301369863,
+          "cmer_baseline": 0.0136986301369863
+        },
+        {
+          "document_id": "EXP-1948-06-04-a-p0008_par39",
+          "cmer_system": 0.008403361344537815,
+          "cmer_baseline": 0.008403361344537815
+        },
+        {
+          "document_id": "FedGazFr-1866-10-27-a-p0006_par6",
+          "cmer_system": 0.0031496062992125984,
+          "cmer_baseline": 0.0031496062992125984
+        },
+        {
+          "document_id": "FedGazFr-1871-05-13-a-p0019_par19",
+          "cmer_system": 0.0136986301369863,
+          "cmer_baseline": 0.0136986301369863
+        },
+        {
+          "document_id": "FedGazFr-1876-12-23-a-p0032_par25",
+          "cmer_system": 0.008674101610904586,
+          "cmer_baseline": 0.008674101610904586
+        },
+        {
+          "document_id": "FedGazFr-1879-06-25-a-p0010_par2",
+          "cmer_system": 0.009375,
+          "cmer_baseline": 0.009375
+        },
+        {
+          "document_id": "FedGazFr-1903-02-04-a-p0015_par1",
+          "cmer_system": 0.0,
+          "cmer_baseline": 0.0
+        },
+        {
+          "document_id": "FedGazFr-1909-05-26-a-p0045_par8",
+          "cmer_system": 0.013333333333333334,
+          "cmer_baseline": 0.013333333333333334
+        },
+        {
+          "document_id": "FedGazFr-1931-09-02-a-p0012_par1",
+          "cmer_system": 0.0025380710659898475,
+          "cmer_baseline": 0.0025380710659898475
+        },
+        {
+          "document_id": "FedGazFr-1940-04-03-a-p0033_par1",
+          "cmer_system": 0.0024509803921568627,
+          "cmer_baseline": 0.0024509803921568627
+        },
+        {
+          "document_id": "FedGazFr-1950-02-16-a-p0016_par46",
+          "cmer_system": 0.01293103448275862,
+          "cmer_baseline": 0.01293103448275862
+        },
+        {
+          "document_id": "Fronde-1872-04-21-a-p0002_par5",
+          "cmer_system": 0.017985611510791366,
+          "cmer_baseline": 0.017985611510791366
+        },
+        {
+          "document_id": "GAV-1856-03-30-a-p0001_par1",
+          "cmer_system": 0.03669724770642202,
+          "cmer_baseline": 0.03669724770642202
+        },
+        {
+          "document_id": "GDL-1846-01-20-a-p0003_par3",
+          "cmer_system": 0.020253164556962026,
+          "cmer_baseline": 0.020253164556962026
+        },
+        {
+          "document_id": "GDL-1858-06-19-a-p0003_par12",
+          "cmer_system": 0.022857142857142857,
+          "cmer_baseline": 0.022857142857142857
+        },
+        {
+          "document_id": "GDL-1893-05-27-a-p0003_par34",
+          "cmer_system": 0.007462686567164179,
+          "cmer_baseline": 0.007462686567164179
+        },
+        {
+          "document_id": "GDL-1899-06-10-a-p0001_par37",
+          "cmer_system": 0.020512820512820513,
+          "cmer_baseline": 0.020512820512820513
+        },
+        {
+          "document_id": "GDL-1913-11-22-a-p0005_par31",
+          "cmer_system": 0.018469656992084433,
+          "cmer_baseline": 0.018469656992084433
+        },
+        {
+          "document_id": "GDL-1916-06-14-a-p0005_par13",
+          "cmer_system": 0.010416666666666666,
+          "cmer_baseline": 0.010416666666666666
+        },
+        {
+          "document_id": "GDL-1926-01-03-a-p0001_par57",
+          "cmer_system": 0.020637898686679174,
+          "cmer_baseline": 0.020637898686679174
+        },
+        {
+          "document_id": "GDL-1959-11-02-a-p0004_par61",
+          "cmer_system": 0.007894736842105263,
+          "cmer_baseline": 0.007894736842105263
+        },
+        {
+          "document_id": "IMP-1930-10-18-a-p0001_par53",
+          "cmer_system": 0.012953367875647668,
+          "cmer_baseline": 0.012953367875647668
+        },
+        {
+          "document_id": "IMP-1948-06-19-a-p0003_par17",
+          "cmer_system": 0.011406844106463879,
+          "cmer_baseline": 0.011406844106463879
+        },
+        {
+          "document_id": "IMP-1952-05-17-a-p0002_par15",
+          "cmer_system": 0.01652892561983471,
+          "cmer_baseline": 0.01652892561983471
+        },
+        {
+          "document_id": "IMP-1958-05-16-a-p0030_par63",
+          "cmer_system": 0.002008032128514056,
+          "cmer_baseline": 0.002008032128514056
+        },
+        {
+          "document_id": "JDG-1893-11-29-a-p0005_par4",
+          "cmer_system": 0.011385199240986717,
+          "cmer_baseline": 0.011385199240986717
+        },
+        {
+          "document_id": "JDG-1900-06-23-a-p0002_par91",
+          "cmer_system": 0.007957559681697613,
+          "cmer_baseline": 0.007957559681697613
+        },
+        {
+          "document_id": "JDG-1910-02-06-a-p0004_par20",
+          "cmer_system": 0.005172413793103448,
+          "cmer_baseline": 0.005172413793103448
+        },
+        {
+          "document_id": "JDG-1925-03-24-a-p0005_par52",
+          "cmer_system": 0.02572347266881029,
+          "cmer_baseline": 0.02572347266881029
+        },
+        {
+          "document_id": "JDG-1939-02-28-a-p0008_par55",
+          "cmer_system": 0.028634361233480177,
+          "cmer_baseline": 0.028634361233480177
+        },
+        {
+          "document_id": "JDG-1940-02-22-a-p0002_par24",
+          "cmer_system": 0.004694835680751174,
+          "cmer_baseline": 0.004694835680751174
+        },
+        {
+          "document_id": "JV-1877-12-20-a-p0004_par23",
+          "cmer_system": 0.024886877828054297,
+          "cmer_baseline": 0.024886877828054297
+        },
+        {
+          "document_id": "JVE-1891-09-17-a-p0003_par18",
+          "cmer_system": 0.006437768240343348,
+          "cmer_baseline": 0.006437768240343348
+        },
+        {
+          "document_id": "JVE-1893-05-20-a-p0002_par7",
+          "cmer_system": 0.009523809523809525,
+          "cmer_baseline": 0.009523809523809525
+        },
+        {
+          "document_id": "JVE-1894-11-27-a-p0003_par49",
+          "cmer_system": 0.0,
+          "cmer_baseline": 0.0
+        },
+        {
+          "document_id": "LCE-1913-07-12-a-p0004_par31",
+          "cmer_system": 0.06004618937644342,
+          "cmer_baseline": 0.06004618937644342
+        },
+        {
+          "document_id": "LCE-1923-01-31-a-p0004_par93",
+          "cmer_system": 0.006864988558352402,
+          "cmer_baseline": 0.006864988558352402
+        },
+        {
+          "document_id": "LCE-1947-06-27-a-p0004_par41",
+          "cmer_system": 0.016736401673640166,
+          "cmer_baseline": 0.016736401673640166
+        },
+        {
+          "document_id": "LCG-1864-04-03-a-p0002_par16",
+          "cmer_system": 0.03286384976525822,
+          "cmer_baseline": 0.03286384976525822
+        },
+        {
+          "document_id": "LCG-1870-08-12-a-p0002_par55",
+          "cmer_system": 0.0051813471502590676,
+          "cmer_baseline": 0.0051813471502590676
+        },
+        {
+          "document_id": "LCG-1887-01-28-a-p0004_par77",
+          "cmer_system": 0.01607717041800643,
+          "cmer_baseline": 0.01607717041800643
+        },
+        {
+          "document_id": "LLE-1883-08-15-a-p0004_par45",
+          "cmer_system": 0.06363636363636363,
+          "cmer_baseline": 0.06363636363636363
+        },
+        {
+          "document_id": "LLE-1887-08-02-a-p0002_par21",
+          "cmer_system": 0.005970149253731343,
+          "cmer_baseline": 0.005970149253731343
+        },
+        {
+          "document_id": "LLE-1912-11-05-a-p0004_par93",
+          "cmer_system": 0.061224489795918366,
+          "cmer_baseline": 0.061224489795918366
+        },
+        {
+          "document_id": "LLE-1927-01-19-a-p0003_par60",
+          "cmer_system": 0.07114624505928854,
+          "cmer_baseline": 0.07114624505928854
+        },
+        {
+          "document_id": "LLE-1939-10-19-a-p0008_par131",
+          "cmer_system": 0.05945945945945946,
+          "cmer_baseline": 0.05945945945945946
+        },
+        {
+          "document_id": "LLE-1942-01-17-a-p0010_par80",
+          "cmer_system": 0.010256410256410256,
+          "cmer_baseline": 0.010256410256410256
+        },
+        {
+          "document_id": "LLE-1953-03-16-a-p0009_par85",
+          "cmer_system": 0.07389162561576355,
+          "cmer_baseline": 0.07389162561576355
+        },
+        {
+          "document_id": "LLE-1956-12-13-a-p0001_par4",
+          "cmer_system": 0.1,
+          "cmer_baseline": 0.1
+        },
+        {
+          "document_id": "LSE-1897-08-19-a-p0002_par10",
+          "cmer_system": 0.02,
+          "cmer_baseline": 0.02
+        },
+        {
+          "document_id": "LSE-1901-06-04-a-p0004_par6",
+          "cmer_system": 0.01834862385321101,
+          "cmer_baseline": 0.01834862385321101
+        },
+        {
+          "document_id": "LSE-1930-07-09-a-p0004_par16",
+          "cmer_system": 0.05,
+          "cmer_baseline": 0.05
+        },
+        {
+          "document_id": "LSE-1942-02-18-a-p0006_par7",
+          "cmer_system": 0.0029069767441860465,
+          "cmer_baseline": 0.0029069767441860465
+        },
+        {
+          "document_id": "LSE-1946-09-23-a-p0006_par6",
+          "cmer_system": 0.014285714285714285,
+          "cmer_baseline": 0.014285714285714285
+        },
+        {
+          "document_id": "NV1-1838-03-20-a-p0002_par6",
+          "cmer_system": 0.010050251256281407,
+          "cmer_baseline": 0.010050251256281407
+        },
+        {
+          "document_id": "NV2-1857-10-27-a-p0004_par10",
+          "cmer_system": 0.008130081300813009,
+          "cmer_baseline": 0.008130081300813009
+        },
+        {
+          "document_id": "NV2-1858-12-23-a-p0003_par4",
+          "cmer_system": 0.002061855670103093,
+          "cmer_baseline": 0.002061855670103093
+        },
+        {
+          "document_id": "NV2-1859-05-09-a-p0003_par9",
+          "cmer_system": 0.004415011037527594,
+          "cmer_baseline": 0.004415011037527594
+        },
+        {
+          "document_id": "NV2-1860-12-06-a-p0003_par9",
+          "cmer_system": 0.0,
+          "cmer_baseline": 0.0
+        },
+        {
+          "document_id": "NV2-1865-07-02-a-p0004_par10",
+          "cmer_system": 0.05137614678899083,
+          "cmer_baseline": 0.05137614678899083
+        },
+        {
+          "document_id": "NV2-1870-05-24-a-p0004_par18",
+          "cmer_system": 0.06471306471306472,
+          "cmer_baseline": 0.06471306471306472
+        },
+        {
+          "document_id": "NV2-1872-03-30-a-p0004_par5",
+          "cmer_system": 0.029891304347826088,
+          "cmer_baseline": 0.029891304347826088
+        },
+        {
+          "document_id": "NV2-1875-04-07-a-p0004_par28",
+          "cmer_system": 0.008077544426494346,
+          "cmer_baseline": 0.008077544426494346
+        },
+        {
+          "document_id": "NV2-1877-02-02-a-p0004_par2",
+          "cmer_system": 0.01990632318501171,
+          "cmer_baseline": 0.01990632318501171
+        },
+        {
+          "document_id": "NV2-1879-08-06-a-p0002_par2",
+          "cmer_system": 0.0030120481927710845,
+          "cmer_baseline": 0.0030120481927710845
+        },
+        {
+          "document_id": "NV2-1881-02-03-a-p0002_par9",
+          "cmer_system": 0.002188183807439825,
+          "cmer_baseline": 0.002188183807439825
+        },
+        {
+          "document_id": "NV2-1882-07-25-a-p0003_par14",
+          "cmer_system": 0.007462686567164179,
+          "cmer_baseline": 0.007462686567164179
+        },
+        {
+          "document_id": "NV2-1887-08-26-a-p0004_par5",
+          "cmer_system": 0.020361990950226245,
+          "cmer_baseline": 0.020361990950226245
+        },
+        {
+          "document_id": "NV2-1890-02-19-a-p0004_par100",
+          "cmer_system": 0.05397727272727273,
+          "cmer_baseline": 0.05397727272727273
+        },
+        {
+          "document_id": "arbeitgeber-1952-07-11-a-p0017_par9",
+          "cmer_system": 0.005226480836236934,
+          "cmer_baseline": 0.005226480836236934
+        },
+        {
+          "document_id": "avenirgdl-1869-10-23-a-p0002_par14",
+          "cmer_system": 0.005802707930367505,
+          "cmer_baseline": 0.005802707930367505
+        },
+        {
+          "document_id": "courriergdl-1852-03-20-a-p0003_par10",
+          "cmer_system": 0.02112676056338028,
+          "cmer_baseline": 0.02112676056338028
+        },
+        {
+          "document_id": "courriergdl-1860-12-08-a-p0002_par1",
+          "cmer_system": 0.011627906976744186,
+          "cmer_baseline": 0.011627906976744186
+        },
+        {
+          "document_id": "courriergdl-1862-10-03-a-p0003_par17",
+          "cmer_system": 0.011784511784511785,
+          "cmer_baseline": 0.011784511784511785
+        },
+        {
+          "document_id": "courriergdl-1863-07-25-a-p0004_par5",
+          "cmer_system": 0.006779661016949152,
+          "cmer_baseline": 0.006779661016949152
+        },
+        {
+          "document_id": "esta-1865-08-22-a-p0002_par8",
+          "cmer_system": 0.01507537688442211,
+          "cmer_baseline": 0.01507537688442211
+        },
+        {
+          "document_id": "esta-1868-02-06-a-p0004_par6",
+          "cmer_system": 0.04158004158004158,
+          "cmer_baseline": 0.04158004158004158
+        },
+        {
+          "document_id": "indeplux-1873-03-16-a-p0003_par17",
+          "cmer_system": 0.006932409012131715,
+          "cmer_baseline": 0.006932409012131715
+        },
+        {
+          "document_id": "indeplux-1880-08-07-a-p0003_par12",
+          "cmer_system": 0.003355704697986577,
+          "cmer_baseline": 0.003355704697986577
+        },
+        {
+          "document_id": "indeplux-1882-03-31-a-p0003_par7",
+          "cmer_system": 0.01529051987767584,
+          "cmer_baseline": 0.01529051987767584
+        },
+        {
+          "document_id": "indeplux-1884-02-28-a-p0003_par15",
+          "cmer_system": 0.020080321285140562,
+          "cmer_baseline": 0.020080321285140562
+        },
+        {
+          "document_id": "indeplux-1885-03-26-a-p0002_par10",
+          "cmer_system": 0.0019880715705765406,
+          "cmer_baseline": 0.0019880715705765406
+        },
+        {
+          "document_id": "indeplux-1896-01-13-a-p0002_par11",
+          "cmer_system": 0.011142061281337047,
+          "cmer_baseline": 0.011142061281337047
+        },
+        {
+          "document_id": "indeplux-1898-06-14-a-p0002_par19",
+          "cmer_system": 0.0182370820668693,
+          "cmer_baseline": 0.0182370820668693
+        },
+        {
+          "document_id": "indeplux-1903-06-12-a-p0001_par2",
+          "cmer_system": 0.0030581039755351682,
+          "cmer_baseline": 0.0030581039755351682
+        },
+        {
+          "document_id": "indeplux-1911-11-21-a-p0002_par31",
+          "cmer_system": 0.007029876977152899,
+          "cmer_baseline": 0.007029876977152899
+        },
+        {
+          "document_id": "indeplux-1921-11-03-a-p0001_par23",
+          "cmer_system": 0.01675977653631285,
+          "cmer_baseline": 0.01675977653631285
+        },
+        {
+          "document_id": "indeplux-1923-07-07-a-p0001_par71",
+          "cmer_system": 0.016822429906542057,
+          "cmer_baseline": 0.016822429906542057
+        },
+        {
+          "document_id": "indeplux-1924-04-30-b-p0002_par60",
+          "cmer_system": 0.007177033492822967,
+          "cmer_baseline": 0.007177033492822967
+        },
+        {
+          "document_id": "indeplux-1929-12-17-a-p0004_par2",
+          "cmer_system": 0.00423728813559322,
+          "cmer_baseline": 0.00423728813559322
+        },
+        {
+          "document_id": "indeplux-1930-01-23-a-p0003_par42",
+          "cmer_system": 0.0053285968028419185,
+          "cmer_baseline": 0.0053285968028419185
+        },
+        {
+          "document_id": "indeplux-1932-09-03-a-p0003_par26",
+          "cmer_system": 0.007518796992481203,
+          "cmer_baseline": 0.007518796992481203
+        },
+        {
+          "document_id": "indeplux-1934-02-14-a-p0003_par3",
+          "cmer_system": 0.0199203187250996,
+          "cmer_baseline": 0.0199203187250996
+        },
+        {
+          "document_id": "lunion-1864-11-17-a-p0002_par31",
+          "cmer_system": 0.008928571428571428,
+          "cmer_baseline": 0.008928571428571428
+        },
+        {
+          "document_id": "lunion-1868-08-23-a-p0002_par3",
+          "cmer_system": 0.011049723756906077,
+          "cmer_baseline": 0.011049723756906077
+        },
+        {
+          "document_id": "lunion-1871-02-02-a-p0002_par10",
+          "cmer_system": 0.008146639511201629,
+          "cmer_baseline": 0.008146639511201629
+        }
+      ],
+      "missing_documents": []
+    },
+    "system": {
+      "averaged_scores": {
+        "cmer_micro": [
+          0.018307601451109424,
+          0.014532847101743674,
+          0.02237713490991563
+        ],
+        "wmer_micro": [
+          0.08911462541844627,
+          0.0755679698100407,
+          0.10336699615825225
+        ],
+        "cmer_macro": [
+          0.01988559488824623,
+          0.016108754711996482,
+          0.024034070676791672
+        ],
+        "wmer_macro": [
+          0.09692046688729143,
+          0.08219278310175793,
+          0.11209742015553198
+        ],
+        "pref_score_cmer_macro": [
+          0.0,
+          -0.13,
+          0.13
+        ],
+        "pref_score_wmer_macro": [
+          0.23,
+          0.12,
+          0.34
+        ],
+        "pcis_cmer_macro": [
+          -0.0016745019268886953,
+          -0.00341221888975184,
+          -0.0002816058682154644
+        ],
+        "pcis_wmer_macro": [
+          0.004335706444797011,
+          -0.0006042677757919624,
+          0.008689356880627164
+        ]
+      },
+      "fold_scores": {
+        "impresso-snippets": {
+          "cmer_micro": [
+            0.018307601451109424,
+            0.014532847101743674,
+            0.02237713490991563
+          ],
+          "wmer_micro": [
+            0.08911462541844627,
+            0.0755679698100407,
+            0.10336699615825225
+          ],
+          "cmer_macro": [
+            0.01988559488824623,
+            0.016108754711996482,
+            0.024034070676791672
+          ],
+          "wmer_macro": [
+            0.09692046688729143,
+            0.08219278310175793,
+            0.11209742015553198
+          ],
+          "pref_score_cmer_macro": [
+            0.0,
+            -0.13,
+            0.13
+          ],
+          "pref_score_wmer_macro": [
+            0.23,
+            0.12,
+            0.34
+          ],
+          "pcis_cmer_macro": [
+            -0.0016745019268886953,
+            -0.00341221888975184,
+            -0.0002816058682154644
+          ],
+          "pcis_wmer_macro": [
+            0.004335706444797011,
+            -0.0006042677757919624,
+            0.008689356880627164
+          ]
+        }
+      },
+      "per_document": [
+        {
+          "document_id": "CL-1883-06-13-a-p0004_par20",
+          "cmer_system": 0.05964214711729622,
+          "cmer_baseline": 0.05964214711729622
+        },
+        {
+          "document_id": "EXP-1917-08-13-a-p0003_par10",
+          "cmer_system": 0.028634361233480177,
+          "cmer_baseline": 0.028634361233480177
+        },
+        {
+          "document_id": "EXP-1921-06-15-a-p0005_par8",
+          "cmer_system": 0.006607929515418502,
+          "cmer_baseline": 0.006607929515418502
+        },
+        {
+          "document_id": "EXP-1933-07-03-a-p0006_par78",
+          "cmer_system": 0.005714285714285714,
+          "cmer_baseline": 0.0028653295128939827
+        },
+        {
+          "document_id": "EXP-1946-06-28-a-p0003_par127",
+          "cmer_system": 0.0136986301369863,
+          "cmer_baseline": 0.0136986301369863
+        },
+        {
+          "document_id": "EXP-1948-06-04-a-p0008_par39",
+          "cmer_system": 0.008403361344537815,
+          "cmer_baseline": 0.008403361344537815
+        },
+        {
+          "document_id": "FedGazFr-1866-10-27-a-p0006_par6",
+          "cmer_system": 0.0031496062992125984,
+          "cmer_baseline": 0.0031496062992125984
+        },
+        {
+          "document_id": "FedGazFr-1871-05-13-a-p0019_par19",
+          "cmer_system": 0.0136986301369863,
+          "cmer_baseline": 0.0136986301369863
+        },
+        {
+          "document_id": "FedGazFr-1876-12-23-a-p0032_par25",
+          "cmer_system": 0.007434944237918215,
+          "cmer_baseline": 0.008674101610904586
+        },
+        {
+          "document_id": "FedGazFr-1879-06-25-a-p0010_par2",
+          "cmer_system": 0.009375,
+          "cmer_baseline": 0.009375
+        },
+        {
+          "document_id": "FedGazFr-1903-02-04-a-p0015_par1",
+          "cmer_system": 0.0,
+          "cmer_baseline": 0.0
+        },
+        {
+          "document_id": "FedGazFr-1909-05-26-a-p0045_par8",
+          "cmer_system": 0.006711409395973154,
+          "cmer_baseline": 0.013333333333333334
+        },
+        {
+          "document_id": "FedGazFr-1931-09-02-a-p0012_par1",
+          "cmer_system": 0.0025380710659898475,
+          "cmer_baseline": 0.0025380710659898475
+        },
+        {
+          "document_id": "FedGazFr-1940-04-03-a-p0033_par1",
+          "cmer_system": 0.001226993865030675,
+          "cmer_baseline": 0.0024509803921568627
+        },
+        {
+          "document_id": "FedGazFr-1950-02-16-a-p0016_par46",
+          "cmer_system": 0.04583333333333333,
+          "cmer_baseline": 0.01293103448275862
+        },
+        {
+          "document_id": "Fronde-1872-04-21-a-p0002_par5",
+          "cmer_system": 0.017985611510791366,
+          "cmer_baseline": 0.017985611510791366
+        },
+        {
+          "document_id": "GAV-1856-03-30-a-p0001_par1",
+          "cmer_system": 0.04062909567496723,
+          "cmer_baseline": 0.03669724770642202
+        },
+        {
+          "document_id": "GDL-1846-01-20-a-p0003_par3",
+          "cmer_system": 0.020253164556962026,
+          "cmer_baseline": 0.020253164556962026
+        },
+        {
+          "document_id": "GDL-1858-06-19-a-p0003_par12",
+          "cmer_system": 0.022857142857142857,
+          "cmer_baseline": 0.022857142857142857
+        },
+        {
+          "document_id": "GDL-1893-05-27-a-p0003_par34",
+          "cmer_system": 0.007462686567164179,
+          "cmer_baseline": 0.007462686567164179
+        },
+        {
+          "document_id": "GDL-1899-06-10-a-p0001_par37",
+          "cmer_system": 0.020460358056265986,
+          "cmer_baseline": 0.020512820512820513
+        },
+        {
+          "document_id": "GDL-1913-11-22-a-p0005_par31",
+          "cmer_system": 0.018469656992084433,
+          "cmer_baseline": 0.018469656992084433
+        },
+        {
+          "document_id": "GDL-1916-06-14-a-p0005_par13",
+          "cmer_system": 0.010416666666666666,
+          "cmer_baseline": 0.010416666666666666
+        },
+        {
+          "document_id": "GDL-1926-01-03-a-p0001_par57",
+          "cmer_system": 0.02247191011235955,
+          "cmer_baseline": 0.020637898686679174
+        },
+        {
+          "document_id": "GDL-1959-11-02-a-p0004_par61",
+          "cmer_system": 0.030848329048843187,
+          "cmer_baseline": 0.007894736842105263
+        },
+        {
+          "document_id": "IMP-1930-10-18-a-p0001_par53",
+          "cmer_system": 0.015503875968992248,
+          "cmer_baseline": 0.012953367875647668
+        },
+        {
+          "document_id": "IMP-1948-06-19-a-p0003_par17",
+          "cmer_system": 0.011406844106463879,
+          "cmer_baseline": 0.011406844106463879
+        },
+        {
+          "document_id": "IMP-1952-05-17-a-p0002_par15",
+          "cmer_system": 0.055776892430278883,
+          "cmer_baseline": 0.01652892561983471
+        },
+        {
+          "document_id": "IMP-1958-05-16-a-p0030_par63",
+          "cmer_system": 0.002008032128514056,
+          "cmer_baseline": 0.002008032128514056
+        },
+        {
+          "document_id": "JDG-1893-11-29-a-p0005_par4",
+          "cmer_system": 0.011385199240986717,
+          "cmer_baseline": 0.011385199240986717
+        },
+        {
+          "document_id": "JDG-1900-06-23-a-p0002_par91",
+          "cmer_system": 0.007957559681697613,
+          "cmer_baseline": 0.007957559681697613
+        },
+        {
+          "document_id": "JDG-1910-02-06-a-p0004_par20",
+          "cmer_system": 0.005172413793103448,
+          "cmer_baseline": 0.005172413793103448
+        },
+        {
+          "document_id": "JDG-1925-03-24-a-p0005_par52",
+          "cmer_system": 0.02572347266881029,
+          "cmer_baseline": 0.02572347266881029
+        },
+        {
+          "document_id": "JDG-1939-02-28-a-p0008_par55",
+          "cmer_system": 0.028634361233480177,
+          "cmer_baseline": 0.028634361233480177
+        },
+        {
+          "document_id": "JDG-1940-02-22-a-p0002_par24",
+          "cmer_system": 0.004694835680751174,
+          "cmer_baseline": 0.004694835680751174
+        },
+        {
+          "document_id": "JV-1877-12-20-a-p0004_par23",
+          "cmer_system": 0.02262443438914027,
+          "cmer_baseline": 0.024886877828054297
+        },
+        {
+          "document_id": "JVE-1891-09-17-a-p0003_par18",
+          "cmer_system": 0.004291845493562232,
+          "cmer_baseline": 0.006437768240343348
+        },
+        {
+          "document_id": "JVE-1893-05-20-a-p0002_par7",
+          "cmer_system": 0.009523809523809525,
+          "cmer_baseline": 0.009523809523809525
+        },
+        {
+          "document_id": "JVE-1894-11-27-a-p0003_par49",
+          "cmer_system": 0.0,
+          "cmer_baseline": 0.0
+        },
+        {
+          "document_id": "LCE-1913-07-12-a-p0004_par31",
+          "cmer_system": 0.06004618937644342,
+          "cmer_baseline": 0.06004618937644342
+        },
+        {
+          "document_id": "LCE-1923-01-31-a-p0004_par93",
+          "cmer_system": 0.006864988558352402,
+          "cmer_baseline": 0.006864988558352402
+        },
+        {
+          "document_id": "LCE-1947-06-27-a-p0004_par41",
+          "cmer_system": 0.016736401673640166,
+          "cmer_baseline": 0.016736401673640166
+        },
+        {
+          "document_id": "LCG-1864-04-03-a-p0002_par16",
+          "cmer_system": 0.03286384976525822,
+          "cmer_baseline": 0.03286384976525822
+        },
+        {
+          "document_id": "LCG-1870-08-12-a-p0002_par55",
+          "cmer_system": 0.0051813471502590676,
+          "cmer_baseline": 0.0051813471502590676
+        },
+        {
+          "document_id": "LCG-1887-01-28-a-p0004_par77",
+          "cmer_system": 0.012861736334405145,
+          "cmer_baseline": 0.01607717041800643
+        },
+        {
+          "document_id": "LLE-1883-08-15-a-p0004_par45",
+          "cmer_system": 0.06666666666666667,
+          "cmer_baseline": 0.06363636363636363
+        },
+        {
+          "document_id": "LLE-1887-08-02-a-p0002_par21",
+          "cmer_system": 0.005970149253731343,
+          "cmer_baseline": 0.005970149253731343
+        },
+        {
+          "document_id": "LLE-1912-11-05-a-p0004_par93",
+          "cmer_system": 0.061224489795918366,
+          "cmer_baseline": 0.061224489795918366
+        },
+        {
+          "document_id": "LLE-1927-01-19-a-p0003_par60",
+          "cmer_system": 0.07114624505928854,
+          "cmer_baseline": 0.07114624505928854
+        },
+        {
+          "document_id": "LLE-1939-10-19-a-p0008_par131",
+          "cmer_system": 0.06486486486486487,
+          "cmer_baseline": 0.05945945945945946
+        },
+        {
+          "document_id": "LLE-1942-01-17-a-p0010_par80",
+          "cmer_system": 0.005128205128205128,
+          "cmer_baseline": 0.010256410256410256
+        },
+        {
+          "document_id": "LLE-1953-03-16-a-p0009_par85",
+          "cmer_system": 0.06896551724137931,
+          "cmer_baseline": 0.07389162561576355
+        },
+        {
+          "document_id": "LLE-1956-12-13-a-p0001_par4",
+          "cmer_system": 0.1,
+          "cmer_baseline": 0.1
+        },
+        {
+          "document_id": "LSE-1897-08-19-a-p0002_par10",
+          "cmer_system": 0.02,
+          "cmer_baseline": 0.02
+        },
+        {
+          "document_id": "LSE-1901-06-04-a-p0004_par6",
+          "cmer_system": 0.01834862385321101,
+          "cmer_baseline": 0.01834862385321101
+        },
+        {
+          "document_id": "LSE-1930-07-09-a-p0004_par16",
+          "cmer_system": 0.05,
+          "cmer_baseline": 0.05
+        },
+        {
+          "document_id": "LSE-1942-02-18-a-p0006_par7",
+          "cmer_system": 0.0029069767441860465,
+          "cmer_baseline": 0.0029069767441860465
+        },
+        {
+          "document_id": "LSE-1946-09-23-a-p0006_par6",
+          "cmer_system": 0.014285714285714285,
+          "cmer_baseline": 0.014285714285714285
+        },
+        {
+          "document_id": "NV1-1838-03-20-a-p0002_par6",
+          "cmer_system": 0.008375209380234505,
+          "cmer_baseline": 0.010050251256281407
+        },
+        {
+          "document_id": "NV2-1857-10-27-a-p0004_par10",
+          "cmer_system": 0.005420054200542005,
+          "cmer_baseline": 0.008130081300813009
+        },
+        {
+          "document_id": "NV2-1858-12-23-a-p0003_par4",
+          "cmer_system": 0.002061855670103093,
+          "cmer_baseline": 0.002061855670103093
+        },
+        {
+          "document_id": "NV2-1859-05-09-a-p0003_par9",
+          "cmer_system": 0.004415011037527594,
+          "cmer_baseline": 0.004415011037527594
+        },
+        {
+          "document_id": "NV2-1860-12-06-a-p0003_par9",
+          "cmer_system": 0.0028735632183908046,
+          "cmer_baseline": 0.0
+        },
+        {
+          "document_id": "NV2-1865-07-02-a-p0004_par10",
+          "cmer_system": 0.05330882352941176,
+          "cmer_baseline": 0.05137614678899083
+        },
+        {
+          "document_id": "NV2-1870-05-24-a-p0004_par18",
+          "cmer_system": 0.06471306471306472,
+          "cmer_baseline": 0.06471306471306472
+        },
+        {
+          "document_id": "NV2-1872-03-30-a-p0004_par5",
+          "cmer_system": 0.02717391304347826,
+          "cmer_baseline": 0.029891304347826088
+        },
+        {
+          "document_id": "NV2-1875-04-07-a-p0004_par28",
+          "cmer_system": 0.0032310177705977385,
+          "cmer_baseline": 0.008077544426494346
+        },
+        {
+          "document_id": "NV2-1877-02-02-a-p0004_par2",
+          "cmer_system": 0.01405152224824356,
+          "cmer_baseline": 0.01990632318501171
+        },
+        {
+          "document_id": "NV2-1879-08-06-a-p0002_par2",
+          "cmer_system": 0.0030120481927710845,
+          "cmer_baseline": 0.0030120481927710845
+        },
+        {
+          "document_id": "NV2-1881-02-03-a-p0002_par9",
+          "cmer_system": 0.0,
+          "cmer_baseline": 0.002188183807439825
+        },
+        {
+          "document_id": "NV2-1882-07-25-a-p0003_par14",
+          "cmer_system": 0.011194029850746268,
+          "cmer_baseline": 0.007462686567164179
+        },
+        {
+          "document_id": "NV2-1887-08-26-a-p0004_par5",
+          "cmer_system": 0.02914798206278027,
+          "cmer_baseline": 0.020361990950226245
+        },
+        {
+          "document_id": "NV2-1890-02-19-a-p0004_par100",
+          "cmer_system": 0.05397727272727273,
+          "cmer_baseline": 0.05397727272727273
+        },
+        {
+          "document_id": "arbeitgeber-1952-07-11-a-p0017_par9",
+          "cmer_system": 0.012110726643598616,
+          "cmer_baseline": 0.005226480836236934
+        },
+        {
+          "document_id": "avenirgdl-1869-10-23-a-p0002_par14",
+          "cmer_system": 0.005802707930367505,
+          "cmer_baseline": 0.005802707930367505
+        },
+        {
+          "document_id": "courriergdl-1852-03-20-a-p0003_par10",
+          "cmer_system": 0.025245441795231416,
+          "cmer_baseline": 0.02112676056338028
+        },
+        {
+          "document_id": "courriergdl-1860-12-08-a-p0002_par1",
+          "cmer_system": 0.01652892561983471,
+          "cmer_baseline": 0.011627906976744186
+        },
+        {
+          "document_id": "courriergdl-1862-10-03-a-p0003_par17",
+          "cmer_system": 0.015100671140939598,
+          "cmer_baseline": 0.011784511784511785
+        },
+        {
+          "document_id": "courriergdl-1863-07-25-a-p0004_par5",
+          "cmer_system": 0.05733558178752108,
+          "cmer_baseline": 0.006779661016949152
+        },
+        {
+          "document_id": "esta-1865-08-22-a-p0002_par8",
+          "cmer_system": 0.01340033500837521,
+          "cmer_baseline": 0.01507537688442211
+        },
+        {
+          "document_id": "esta-1868-02-06-a-p0004_par6",
+          "cmer_system": 0.0375,
+          "cmer_baseline": 0.04158004158004158
+        },
+        {
+          "document_id": "indeplux-1873-03-16-a-p0003_par17",
+          "cmer_system": 0.006932409012131715,
+          "cmer_baseline": 0.006932409012131715
+        },
+        {
+          "document_id": "indeplux-1880-08-07-a-p0003_par12",
+          "cmer_system": 0.0,
+          "cmer_baseline": 0.003355704697986577
+        },
+        {
+          "document_id": "indeplux-1882-03-31-a-p0003_par7",
+          "cmer_system": 0.012232415902140673,
+          "cmer_baseline": 0.01529051987767584
+        },
+        {
+          "document_id": "indeplux-1884-02-28-a-p0003_par15",
+          "cmer_system": 0.020080321285140562,
+          "cmer_baseline": 0.020080321285140562
+        },
+        {
+          "document_id": "indeplux-1885-03-26-a-p0002_par10",
+          "cmer_system": 0.0019880715705765406,
+          "cmer_baseline": 0.0019880715705765406
+        },
+        {
+          "document_id": "indeplux-1896-01-13-a-p0002_par11",
+          "cmer_system": 0.030054644808743168,
+          "cmer_baseline": 0.011142061281337047
+        },
+        {
+          "document_id": "indeplux-1898-06-14-a-p0002_par19",
+          "cmer_system": 0.015197568389057751,
+          "cmer_baseline": 0.0182370820668693
+        },
+        {
+          "document_id": "indeplux-1903-06-12-a-p0001_par2",
+          "cmer_system": 0.0030581039755351682,
+          "cmer_baseline": 0.0030581039755351682
+        },
+        {
+          "document_id": "indeplux-1911-11-21-a-p0002_par31",
+          "cmer_system": 0.007029876977152899,
+          "cmer_baseline": 0.007029876977152899
+        },
+        {
+          "document_id": "indeplux-1921-11-03-a-p0001_par23",
+          "cmer_system": 0.01675977653631285,
+          "cmer_baseline": 0.01675977653631285
+        },
+        {
+          "document_id": "indeplux-1923-07-07-a-p0001_par71",
+          "cmer_system": 0.016822429906542057,
+          "cmer_baseline": 0.016822429906542057
+        },
+        {
+          "document_id": "indeplux-1924-04-30-b-p0002_par60",
+          "cmer_system": 0.007177033492822967,
+          "cmer_baseline": 0.007177033492822967
+        },
+        {
+          "document_id": "indeplux-1929-12-17-a-p0004_par2",
+          "cmer_system": 0.0,
+          "cmer_baseline": 0.00423728813559322
+        },
+        {
+          "document_id": "indeplux-1930-01-23-a-p0003_par42",
+          "cmer_system": 0.012345679012345678,
+          "cmer_baseline": 0.0053285968028419185
+        },
+        {
+          "document_id": "indeplux-1932-09-03-a-p0003_par26",
+          "cmer_system": 0.007518796992481203,
+          "cmer_baseline": 0.007518796992481203
+        },
+        {
+          "document_id": "indeplux-1934-02-14-a-p0003_par3",
+          "cmer_system": 0.0199203187250996,
+          "cmer_baseline": 0.0199203187250996
+        },
+        {
+          "document_id": "lunion-1864-11-17-a-p0002_par31",
+          "cmer_system": 0.008928571428571428,
+          "cmer_baseline": 0.008928571428571428
+        },
+        {
+          "document_id": "lunion-1868-08-23-a-p0002_par3",
+          "cmer_system": 0.011049723756906077,
+          "cmer_baseline": 0.011049723756906077
+        },
+        {
+          "document_id": "lunion-1871-02-02-a-p0002_par10",
+          "cmer_system": 0.012195121951219513,
+          "cmer_baseline": 0.008146639511201629
+        }
+      ],
+      "missing_documents": []
+    }
+  }
+}
