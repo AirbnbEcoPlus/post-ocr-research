@@ -1,8 +1,8 @@
 # Post-correction OCR — HIPE-OCRepair 2026
 
-**Groupe :** *à compléter*
-**Membres (M2) :** *à compléter*
-**Membres (M1) :** *à compléter*
+**Groupe :** *Postcorrection OCR*
+**Groupe M1 :** Adrien Fauré, Mame Faty Seck, Mariem Hchaichi
+**Groupe M2 :** Titouan Thérézien, Jeanne Lebeau, Thomas Favreau
 
 Ce projet porte sur la correction automatique de textes OCR français à l'aide
 de grands modèles de langage (LLM), dans le cadre du benchmark
@@ -139,7 +139,7 @@ jupyter lab notebooks/
 ### Exécution sur le cluster
 
 Le script `slurm/final_impresso_fr.sbatch` lance vLLM puis la prédiction dans
-un même job Slurm, et libère le GPU à la fin de l'exécution.
+un même job Slurm.
 
 ```bash
 sbatch slurm/final_impresso_fr.sbatch
@@ -147,8 +147,7 @@ squeue -u $USER
 tail -f ocr-final-impresso-<JOBID>.out
 ```
 
-Le job requiert le dépôt complet, un environnement virtuel incluant `jiwer`
-et le scorer, ainsi que l'image `vllm-openai.sif`. Les variables `PROJECT`,
+Le job requiert le dépôt complet et le scorer, ainsi que l'image `vllm-openai.sif`. Les variables `PROJECT`,
 `PYTHON`, `SIF`, `MAX_TOKENS`, `MAX_MODEL_LEN`, `GPU_UTIL` et `WORKERS`
 permettent d'ajuster l'exécution.
 
