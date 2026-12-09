@@ -1,1 +1,0 @@
-{"model": "openrouter/qwen/qwen3.5-9b", "response": "[{\"original\": \"pro-n\", \"correction\": \"prononcé\", \"apply\": true}, {\"original\": \"Mac\", \"correction\": \"Mac\", \"apply\": true}, {\"original\": \"Gran de-Bretagne\", \"correction\": \"Grande-Bretagne\", \"apply\": true}]", "finish_reason": "stop", "created_at": "2026-12-08T10:28:59Z"}

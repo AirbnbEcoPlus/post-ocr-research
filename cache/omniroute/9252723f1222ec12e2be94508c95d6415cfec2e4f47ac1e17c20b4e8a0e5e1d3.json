@@ -1,1 +1,0 @@
-{"model": "openrouter/qwen/qwen3.5-9b", "response": "[{\"original\": \"tireuse de cartes\", \"correction\": \"tireuse de cartes\", \"apply\": false}, {\"original\": \"pro-cureur\", \"correction\": \"procureur\", \"apply\": true}]", "finish_reason": "stop", "created_at": "2026-12-06T22:35:43Z"}

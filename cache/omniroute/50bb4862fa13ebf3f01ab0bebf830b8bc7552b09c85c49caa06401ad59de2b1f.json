@@ -1,1 +1,0 @@
-{"model": "openrouter/qwen/qwen3.5-9b", "response": "[{\"original\": \"1 et '/î p. %\", \"correction\": \"1 et 1/2 p. %\"}, {\"original\": \"520 mille francs\", \"correction\": \"520'000 francs\"}]", "finish_reason": "stop", "created_at": "2026-12-08T10:23:03Z"}

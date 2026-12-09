@@ -1,1 +1,0 @@
-{"model": "openrouter/qwen/qwen3.5-9b", "response": "[{\"original\": \"Pie Xi\", \"correction\": \"Pie X\", \"apply\": false}, {\"original\": \"Kran\", \"correction\": \"Kr.\", \"apply\": false}, {\"original\": \"Genferhaus\", \"correction\": \"Göschenerallee\", \"apply\": false}]", "finish_reason": "stop", "created_at": "2026-12-08T10:24:59Z"}

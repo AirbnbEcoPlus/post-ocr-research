@@ -1,1 +1,0 @@
-{"model": "openrouter/qwen/qwen3.5-9b", "response": "```json\n[\n  {\n    \"original\": \"uuméro\"\n  },\n  {\n    \"original\": \"mou-\"\n  },\n  {\n    \"original\": \"aveo\"\n  },\n  {\n    \"original\": \"colla-\"\n  },\n  {\n    \"original\": \"saoré\"\n  }\n]\n```", "finish_reason": "stop", "created_at": "2026-12-08T10:33:05Z"}

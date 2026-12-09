@@ -1,1 +1,0 @@
-{"model": "openrouter/qwen/qwen3.5-9b", "response": "[{\"original\": \"minâtes\", \"correction\": \"minutes\", \"confiance\": 0.95}, {\"original\": \"Celte\", \"correction\": \"Cette\", \"confiance\": 1.0}, {\"original\": \"renseignt^nents\", \"correction\": \"renseignements\", \"confiance\": 0.9}]", "finish_reason": "stop", "created_at": "2026-12-08T10:30:56Z"}

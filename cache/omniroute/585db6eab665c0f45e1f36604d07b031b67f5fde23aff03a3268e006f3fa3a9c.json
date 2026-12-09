@@ -1,1 +1,0 @@
-{"model": "openrouter/qwen/qwen3.5-9b", "response": "[{\"original\": \"Y Echo d'Arlon\", \"correction\": \"L'Écho d'Arlon\"}, {\"original\": \"du G décembre\", \"correction\": \"du 6 décembre\"}]", "finish_reason": "stop", "created_at": "2026-12-08T10:23:57Z"}

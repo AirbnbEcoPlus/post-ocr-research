@@ -1,1 +1,0 @@
-{"model": "openrouter/qwen/qwen3.5-9b", "response": "[{\"original\": \"di¬\", \"correction\": \"dimanche\", \"apply\": true}, {\"original\": \"Frauenfeld,\", \"correction\": \"Frauenfeld.\", \"apply\": false}, {\"original\": \"Lu-\", \"correction\": \"Lucerne\", \"apply\": true}]", "finish_reason": "stop", "created_at": "2026-12-08T10:28:00Z"}

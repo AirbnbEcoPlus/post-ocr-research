@@ -1,1 +1,0 @@
-{"model": "openrouter/qwen/qwen3.5-9b", "response": "[{\"original\": \"i et\", \"correction\": \"1 et\", \"confiance\": 0.95}, {\"original\": \"Etu le\", \"correction\": \"Étude\", \"confiance\": 0.9}]", "finish_reason": "stop", "created_at": "2026-12-08T10:26:01Z"}
