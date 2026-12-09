@@ -6,8 +6,8 @@ import json
 from dataclasses import dataclass, field
 from typing import Any
 
-from .omniroute import (
-    OmniRouteClient,
+from .endpoint_openai import (
+    OpenAIEndpointClient,
     clean_response,
     parse_json_list,
     parse_json_list_lossy,
@@ -37,7 +37,7 @@ def baseline(text: str) -> Outcome:
 def approche_a(
     text: str,
     *,
-    client: OmniRouteClient,
+    client: OpenAIEndpointClient,
     model: str,
     prompt_version: str = DEFAULT_PROMPT_VERSION,
 ) -> Outcome:
@@ -181,7 +181,7 @@ def _plafonner(candidats: list[Any], limite: int = MAX_CANDIDATS) -> list[Any]:
 def approche_b(
     text: str,
     *,
-    client: OmniRouteClient,
+    client: OpenAIEndpointClient,
     model: str,
     prompt_version: str = DEFAULT_PROMPT_VERSION,
 ) -> Outcome:
@@ -332,7 +332,7 @@ def approche_b(
 def _approche_b_conversation(
     text: str,
     *,
-    client: OmniRouteClient,
+    client: OpenAIEndpointClient,
     model: str,
     prompt_version: str,
 ) -> Outcome:
@@ -456,7 +456,7 @@ def run_method(
     method: str,
     text: str,
     *,
-    client: OmniRouteClient | None = None,
+    client: OpenAIEndpointClient | None = None,
     model: str | None = None,
     prompt_version: str = DEFAULT_PROMPT_VERSION,
 ) -> Outcome:

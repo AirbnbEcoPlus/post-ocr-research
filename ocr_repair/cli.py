@@ -33,13 +33,12 @@ from .io import (
     with_output,
 )
 from .methods import METHODS, run_method
-from .omniroute import (
-    DEFAULT_API_KEY,
+from .endpoint_openai import (
     DEFAULT_BASE_URL,
     DEFAULT_MAX_TOKENS,
     DEFAULT_RETRIES,
-    OmniRouteClient,
-    OmniRouteError,
+    OpenAIEndpointClient,
+    OpenAIEndpointError,
 )
 from .prompts import (
     DEFAULT_PROMPT_VERSION,
@@ -177,19 +176,17 @@ def _generation_config(args: argparse.Namespace, key: str | None = None) -> dict
     }
 
 
-def _client(args: argparse.Namespace) -> OmniRouteClient:
+def _client(args: argparse.Namespace) -> OpenAIEndpointClient:
     cache_dir = None
     if not getattr(args, "no_cache", False):
         cache_dir = getattr(args, "cache_dir", None) or (
-            PROJECT_ROOT / "cache" / "omniroute"
+            PROJECT_ROOT / "cache" / "endpoint-openai"
         )
-    return OmniRouteClient(
+    return OpenAIEndpointClient(
         base_url=args.endpoint
-        or os.getenv("OMNIROUTE_BASE_URL")
+        or os.getenv("OPENAI_ENDPOINT_BASE_URL")
         or DEFAULT_BASE_URL,
-        api_key=args.api_key
-        or os.getenv("OMNIROUTE_API_KEY")
-        or DEFAULT_API_KEY,
+        api_key=args.api_key or os.getenv("OPENAI_ENDPOINT_API_KEY"),
         timeout=args.timeout,
         retries=args.retries,
         cache_dir=cache_dir,
@@ -269,7 +266,7 @@ def _predict_one(
     *,
     method: str,
     model: str,
-    client: OmniRouteClient | None,
+    client: OpenAIEndpointClient | None,
     prompt_version: str,
     system: str,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
@@ -301,7 +298,7 @@ def _predict_records(
     *,
     method: str,
     model: str,
-    client: OmniRouteClient | None,
+    client: OpenAIEndpointClient | None,
     prompt_version: str,
     workers: int = 1,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
@@ -486,7 +483,7 @@ def cmd_tune(args: argparse.Namespace) -> None:
                     workers=args.workers,
                 )
                 result = score(reference, predictions)
-            except (OmniRouteError, ValueError) as error:
+            except (OpenAIEndpointError, ValueError) as error:
                 print(f"ÉCHEC {label} : {error}", file=sys.stderr, flush=True)
                 failure_payload = {
                     "status": "échec",
@@ -957,7 +954,7 @@ def build_parser() -> argparse.ArgumentParser:
             type=int,
             default=4,
             help="documents traités en parallèle (1 = séquentiel, défaut 4). "
-            "Monter 3-4 pour un modèle OpenRouter : au-delà, risque de 429.",
+            "Monter 3-4 pour un endpoint mutualisé : au-delà, risque de 429.",
         )
         sub.add_argument("--cache-dir", type=Path, default=None)
         sub.add_argument("--no-cache", action="store_true")
@@ -1067,7 +1064,7 @@ def build_parser() -> argparse.ArgumentParser:
     plot_cmd.add_argument("--output", type=Path, default=None)
     plot_cmd.add_argument(
         "--model",
-        default="openrouter/qwen/qwen3.5-9b",
+        default="qwen3.5-9b",
         help="modèle comparé pour --scope approaches",
     )
     plot_cmd.add_argument(
@@ -1093,8 +1090,8 @@ def main(argv: list[str] | None = None) -> None:
         args.func(args)
     except (ValueError, FileNotFoundError) as error:
         raise SystemExit(f"erreur : {error}") from error
-    except OmniRouteError as error:
-        raise SystemExit(f"erreur OmniRoute : {error}") from error
+    except OpenAIEndpointError as error:
+        raise SystemExit(f"erreur endpoint OpenAI : {error}") from error
 
 
 if __name__ == "__main__":

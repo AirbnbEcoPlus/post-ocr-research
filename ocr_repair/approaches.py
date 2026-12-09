@@ -50,7 +50,7 @@ BASELINE_COLOR = "#9aa0a6"
 def model_name(model: str) -> str:
     """Nom court du modèle : dernier segment, suffixe de backend retiré.
 
-    `openrouter/qwen/qwen3.5-9b` donne `qwen3.5-9b` : le préfixe fournisseur ne
+    `fournisseur/modele` donne `modele` : le préfixe fournisseur ne
     s'affiche jamais dans un graphe.
     """
     short = str(model or "").split("/")[-1].removesuffix("-mlx")

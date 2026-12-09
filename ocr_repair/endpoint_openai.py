@@ -1,4 +1,4 @@
-"""Client unique pour tout endpoint OpenAI-compatible (OmniRoute, Ollama, vLLM…)."""
+"""Client unique pour tout endpoint OpenAI-compatible (Ollama, vLLM, etc.)."""
 
 from __future__ import annotations
 
@@ -17,14 +17,34 @@ from .io import PROJECT_ROOT
 DEFAULT_BASE_URL = "https://router.endide.com/v1"
 DEFAULT_MAX_TOKENS = 4096
 RETRY_STATUS = {408, 429, 500, 502, 503, 504}
-# Un `model_cooldown` OpenRouter a été observé à 44 s (docs/modeles.md) : un
-# plafond à 30 s ne pouvait pas l'absorber.
+# Un `model_cooldown` fournisseur a été observé à 44 s : un plafond à 30 s ne
+# pouvait pas l'absorber.
 RETRY_MAX_SLEEP = 60
 DEFAULT_RETRIES = 3
-DEFAULT_API_KEY = "sk-8d3191f514550309-e9b0f2-d3b9491b"
 
 
-class OmniRouteError(RuntimeError):
+def _load_env_file() -> None:
+    """Charge `PROJECT_ROOT/.env` sans écraser l'environnement déjà défini."""
+    path = PROJECT_ROOT / ".env"
+    if not path.is_file():
+        return
+    for raw in path.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        if line.startswith("export "):
+            line = line[len("export "):].lstrip()
+        key, value = line.split("=", 1)
+        key = key.strip()
+        value = value.strip().strip('"').strip("'")
+        if key:
+            os.environ.setdefault(key, value)
+
+
+_load_env_file()
+
+
+class OpenAIEndpointError(RuntimeError):
     """Erreur de transport, de réponse ou de parsing JSON."""
 
 
@@ -53,7 +73,7 @@ def parse_json(text: str) -> Any:
             return value
         except json.JSONDecodeError:
             continue
-    raise OmniRouteError(
+    raise OpenAIEndpointError(
         f"le modèle n'a pas renvoyé de JSON exploitable: {text[:300]!r}"
     )
 
@@ -86,7 +106,7 @@ def _find_json_value(text: str) -> Any:
             incomplete_array = True
 
     if incomplete_array:
-        raise OmniRouteError(
+        raise OpenAIEndpointError(
             "tableau JSON incomplet ou invalide, probablement tronqué : "
             f"{text[:400]!r}"
         )
@@ -100,7 +120,7 @@ def _find_json_value(text: str) -> Any:
         except json.JSONDecodeError:
             continue
 
-    raise OmniRouteError(f"aucun JSON exploitable dans la réponse : {text[:400]!r}")
+    raise OpenAIEndpointError(f"aucun JSON exploitable dans la réponse : {text[:400]!r}")
 
 
 def _next_object_start(body: str, start: int) -> int | None:
@@ -207,7 +227,7 @@ def parse_json_list(text: str, keys: tuple[str, ...] = ()) -> list[Any]:
         list_values = [item for item in value.values() if isinstance(item, list)]
         if len(list_values) == 1:
             return list_values[0]
-    raise OmniRouteError(
+    raise OpenAIEndpointError(
         "tableau JSON attendu, reçu "
         f"{type(value).__name__} : "
         f"{json.dumps(value, ensure_ascii=False)[:400]!r}"
@@ -233,7 +253,7 @@ def parse_json_list_lossy(
     """
     try:
         return parse_json_list(text, keys), 0
-    except (OmniRouteError, json.JSONDecodeError):
+    except (OpenAIEndpointError, json.JSONDecodeError):
         items, dropped = salvage_json_list(text)
         if not items:
             # Aucun objet exploitable : ne rien fabriquer. Pour l'approche B,
@@ -243,7 +263,7 @@ def parse_json_list_lossy(
 
 
 @dataclass
-class OmniRouteClient:
+class OpenAIEndpointClient:
     """Appels `/chat/completions` avec retries et cache disque.
 
     Le cache est indexé par (endpoint, modèle, prompt système, texte, mode JSON,
@@ -252,14 +272,15 @@ class OmniRouteClient:
     """
 
     base_url: str = field(
-        default_factory=lambda: os.getenv("OMNIROUTE_BASE_URL") or DEFAULT_BASE_URL
+        default_factory=lambda: os.getenv("OPENAI_ENDPOINT_BASE_URL")
+        or DEFAULT_BASE_URL
     )
     api_key: str | None = field(
-        default_factory=lambda: os.getenv("OMNIROUTE_API_KEY") or DEFAULT_API_KEY
+        default_factory=lambda: os.getenv("OPENAI_ENDPOINT_API_KEY")
     )
     timeout: int = 300
     retries: int = DEFAULT_RETRIES
-    cache_dir: Path | None = PROJECT_ROOT / "cache" / "omniroute"
+    cache_dir: Path | None = PROJECT_ROOT / "cache" / "endpoint-openai"
     temperature: float = 0.0
     max_tokens: int | None = DEFAULT_MAX_TOKENS
     no_think: bool = False
@@ -540,16 +561,16 @@ class OmniRouteClient:
                         detail = f" — {body}"
                 except Exception:
                     pass
-                raise OmniRouteError(
+                raise OpenAIEndpointError(
                     f"HTTP {error.code} sur {url}: {error.reason}{detail}"
                 ) from error
             except (URLError, TimeoutError, OSError) as error:
                 if attempt < attempts:
                     self._rester(0, attempt)
                     continue
-                raise OmniRouteError(f"appel impossible vers {url}: {error}") from error
+                raise OpenAIEndpointError(f"appel impossible vers {url}: {error}") from error
         else:  # pragma: no cover - la boucle lève toujours avant
-            raise OmniRouteError(f"appel impossible vers {url}")
+            raise OpenAIEndpointError(f"appel impossible vers {url}")
 
         return self._extract_content(result), finish_reason
 
@@ -558,9 +579,9 @@ class OmniRouteClient:
         try:
             message = result["choices"][0]["message"]
         except (KeyError, IndexError, TypeError) as error:
-            raise OmniRouteError(f"réponse inattendue: {result!r}") from error
+            raise OpenAIEndpointError(f"réponse inattendue: {result!r}") from error
         if not isinstance(message, dict):
-            raise OmniRouteError(f"message de réponse inattendu: {message!r}")
+            raise OpenAIEndpointError(f"message de réponse inattendu: {message!r}")
 
         content = message.get("content")
         if isinstance(content, str) and content.strip():

@@ -46,9 +46,9 @@ def _float(row: dict[str, Any], key: str, default: float = 0.0) -> float:
 def system_label(row: dict[str, Any]) -> str:
     """Étiquette lisible : modèle (avec sa taille), approche, version de prompt.
 
-    Le préfixe fournisseur (`ollama/`, `openrouter/<vendor>/`) et le suffixe de
-    backend (`-mlx`) sont retirés, donc deux lignes ne diffèrent que par le
-    modèle, l'approche et la version.
+    Le préfixe fournisseur (`fournisseur/`) et le suffixe de backend (`-mlx`)
+    sont retirés, donc deux lignes ne diffèrent que par le modèle, l'approche et
+    la version.
     """
     model = str(row.get("model", "")).split("/")[-1] or str(row.get("system", ""))
     model = model.removesuffix("-mlx")
