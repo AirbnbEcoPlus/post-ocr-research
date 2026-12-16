@@ -9,6 +9,8 @@ de grands modèles de langage (LLM), dans le cadre du benchmark
 **HIPE-OCRepair 2026**. Il compare plusieurs stratégies de correction et
 quantifie le gain obtenu par rapport à l'OCR brut.
 
+[Rapport de recherche](./contexte_scientifique.pdf)
+
 ## Présentation
 
 Le système reçoit un texte issu d'un OCR bruité et produit une version
